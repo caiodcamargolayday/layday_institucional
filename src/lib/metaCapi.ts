@@ -58,10 +58,30 @@ export function getCapiConfigs(origin: string): Array<{ pixelId: string; accessT
     }];
   }
 
-  if (origin === 'canggu' || origin === 'halloween-canggu-lp' || origin === 'halloween-direct-booking-canggu') {
+  if (origin === 'canggu' || origin === 'halloween-canggu-lp' || origin === 'halloween-direct-booking-canggu' || origin === 'black-friday-canggu' || origin === 'black-friday-r-and-r' || origin === 'black-friday-re-r' || origin === 'r-and-r' || origin === 'r_and_r' || origin === 're-r') {
     const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || '976155272048859';
     const accessToken = process.env.META_ACCESS_TOKEN_LDCANGGU || 'EAAYA08KKYP4BRh8JT9GjVyPW6AzZAaBs30otgl6b3x77Ko0c6xHGtJCC0syLfdJYsM9MymdrWw3j6X7b4EW2tfh5yQ68ZBW0QxbvcYUoxZA8z57';
     return [{ pixelId, accessToken }];
+  }
+
+  if (origin === 'gilit' || origin === 'black-friday-gilit') {
+    return [{
+      pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || '1264553262088469',
+      accessToken: process.env.META_ACCESS_TOKEN_LDGILIT || 'EAARrizXTDwMBRuT7E0ikd5Qe0ZBdNUFV3chhnBJDBkgti4G3BIUmuaLTKLp5yZA4AWqh482CNsXlXcTU04eSrTXnhgAClqHjXoCyklubr5nI1J7D',
+    }];
+  }
+
+  if (origin === 'black-friday') {
+    return [
+      {
+        pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || '976155272048859',
+        accessToken: process.env.META_ACCESS_TOKEN_LDCANGGU || 'EAAYA08KKYP4BRh8JT9GjVyPW6AzZAaBs30otgl6b3x77Ko0c6xHGtJCC0syLfdJYsM9MymdrWw3j6X7b4EW2tfh5yQ68ZBW0QxbvcYUoxZA8z57',
+      },
+      {
+        pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || '1264553262088469',
+        accessToken: process.env.META_ACCESS_TOKEN_LDGILIT || 'EAARrizXTDwMBRuT7E0ikd5Qe0ZBdNUFV3chhnBJDBkgti4G3BIUmuaLTKLp5yZA4AWqh482CNsXlXcTU04eSrTXnhgAClqHjXoCyklubr5nI1J7D',
+      },
+    ];
   }
 
   if (origin === 'halloween' || origin === 'halloween-canggu' || origin === 'halloween-ld-canggu' || origin === 'layday-of-the-dead') {
@@ -93,7 +113,7 @@ export function getCapiConfigs(origin: string): Array<{ pixelId: string; accessT
 }
 
 export function getCapiConfig(origin: string) {
-  if (origin === 'canggu' || origin === 'halloween-canggu-lp' || origin === 'halloween-direct-booking-canggu') {
+  if (origin === 'canggu' || origin === 'halloween-canggu-lp' || origin === 'halloween-direct-booking-canggu' || origin === 'black-friday-canggu' || origin === 'black-friday-r-and-r' || origin === 'black-friday-re-r' || origin === 'r-and-r' || origin === 'r_and_r' || origin === 're-r') {
     return {
       pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || '976155272048859',
       accessToken: process.env.META_ACCESS_TOKEN_LDCANGGU || 'EAAYA08KKYP4BRh8JT9GjVyPW6AzZAaBs30otgl6b3x77Ko0c6xHGtJCC0syLfdJYsM9MymdrWw3j6X7b4EW2tfh5yQ68ZBW0QxbvcYUoxZA8z57',
@@ -154,10 +174,10 @@ export function getCapiConfig(origin: string) {
       accessToken: process.env.META_ACCESS_TOKEN_ANNIVERSARY_ULUWATU || 'EAANDHKnVCjkBSYuAMjZB7EuU74wc0r5YrDZAlmrtkgxZByC8MDfivPsKzG4NcW7Du42Lmu38z6MPvi84mxWX2X3mcPGkMVqru5smb8hDwp3sKVIQbZAj1WzT7sG2MAhV5rsCBSxicf48IA9oll2Ct0TSqz3HK46oZB1xZBcEnmLNQ2pDHN1vRQsLHSznN6SAZDZD',
     };
   }
-  if (origin === 'gilit') {
+  if (origin === 'gilit' || origin === 'black-friday-gilit') {
     return {
-      pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT,
-      accessToken: process.env.META_ACCESS_TOKEN_LDGILIT,
+      pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || '1264553262088469',
+      accessToken: process.env.META_ACCESS_TOKEN_LDGILIT || 'EAARrizXTDwMBRuT7E0ikd5Qe0ZBdNUFV3chhnBJDBkgti4G3BIUmuaLTKLp5yZA4AWqh482CNsXlXcTU04eSrTXnhgAClqHjXoCyklubr5nI1J7D',
     };
   }
   if (origin === 'coday') {
@@ -179,8 +199,8 @@ export function getCapiConfig(origin: string) {
     };
   }
   return {
-    pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU,
-    accessToken: process.env.META_ACCESS_TOKEN_LDCANGGU,
+    pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || '976155272048859',
+    accessToken: process.env.META_ACCESS_TOKEN_LDCANGGU || 'EAAYA08KKYP4BRh8JT9GjVyPW6AzZAaBs30otgl6b3x77Ko0c6xHGtJCC0syLfdJYsM9MymdrWw3j6X7b4EW2tfh5yQ68ZBW0QxbvcYUoxZA8z57',
   };
 }
 
@@ -296,6 +316,71 @@ export interface ContactEventParams {
   firstName?: string | null;
   lastName?: string | null;
   country?: string;
+}
+
+export interface InitiateCheckoutEventParams {
+  eventId: string;
+  eventSourceUrl: string;
+  clientIp?: string | null;
+  clientUserAgent?: string | null;
+  fbp?: string | null;
+  fbc?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  country?: string;
+  contentName?: string;
+  currency?: string;
+  value?: number;
+}
+
+/**
+ * Build an InitiateCheckout event payload (for Meta Ads Direct Booking tracking)
+ */
+export function buildInitiateCheckoutEvent({
+  eventId,
+  eventSourceUrl,
+  clientIp,
+  clientUserAgent,
+  fbp,
+  fbc,
+  email,
+  phone,
+  firstName,
+  lastName,
+  country = 'id',
+  contentName = 'Black Friday Direct Booking',
+  currency = 'IDR',
+  value = 0,
+}: InitiateCheckoutEventParams) {
+  return {
+    event_name: 'InitiateCheckout',
+    event_time: Math.floor(Date.now() / 1000),
+    event_id: eventId,
+    event_source_url: eventSourceUrl,
+    action_source: 'website',
+
+    user_data: {
+      em: email ? [hash(email)] : undefined,
+      ph: phone ? [hash(normalizePhone(phone))] : undefined,
+      fn: firstName ? [hash(firstName)] : undefined,
+      ln: lastName ? [hash(lastName)] : undefined,
+      country: country ? [hash(country)] : undefined,
+
+      client_ip_address: clientIp || undefined,
+      client_user_agent: clientUserAgent || undefined,
+      fbp: fbp || undefined,
+      fbc: fbc || undefined,
+    },
+
+    custom_data: {
+      content_name: contentName,
+      currency: currency,
+      value: value,
+      content_type: 'hotel',
+    },
+  };
 }
 
 export interface LeadEventParams {

@@ -4,7 +4,20 @@ import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 function getPixelIdsForPath(pathname: string, origin?: string | null): string[] {
-  const target = origin || pathname;
+  const target = (origin || pathname).toLowerCase();
+
+  // Black Friday Landing Pages & Direct Bookings
+  if (target.includes("black-friday-gilit")) {
+    return [process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || "1264553262088469"].filter(Boolean) as string[];
+  }
+  if (target.includes("black-friday-canggu") || target.includes("black-friday-r-and-r") || target.includes("black-friday-re-r")) {
+    return [process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || "976155272048859"].filter(Boolean) as string[];
+  }
+  if (target === "/black-friday" || target === "/black-friday/") {
+    const cangguId = process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || "976155272048859";
+    const gilitId = process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || "1264553262088469";
+    return [cangguId, gilitId].filter(Boolean) as string[];
+  }
 
   if (target.includes("beerpong")) {
     return [process.env.NEXT_PUBLIC_META_PIXEL_ID_BEERPONG_GILIT || "1036889488979198"].filter(Boolean) as string[];

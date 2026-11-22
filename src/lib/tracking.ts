@@ -39,6 +39,15 @@ export const CLOUDBEDS_CONFIG = {
     googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID_LAYDAY_ULUWATU || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID_ULUWATU || "AW-18002704389",
     googleAdsLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL_ULUWATU_BOOKING,
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU || "1188168500073960",
+  },
+  r_and_r: {
+    name: "Rhythm & Rumble",
+    code: "vjFih8",
+    url: "https://hotels.cloudbeds.com/reservation/vjFih8?currency=idr",
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID_RR || "GTM-MGM8GCS4",
+    googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID_RR || "AW-18281940342",
+    googleAdsLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL_RR,
+    metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_RR || "976155272048859",
   }
 } as const;
 
