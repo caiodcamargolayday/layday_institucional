@@ -18,15 +18,16 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAttributionParams } from "@/lib/tracking";
-import { CANGGU_CONFIG, GILIT_CONFIG, RR_CONFIG, VenueConfig } from "./venueData";
+import { CANGGU_CONFIG, GILIT_CONFIG, RR_CONFIG, ULUWATU_CONFIG, VenueConfig } from "./venueData";
 
-const VENUES: Record<"canggu" | "gilit" | "r-and-r", VenueConfig> = {
+const VENUES: Record<"canggu" | "gilit" | "r-and-r" | "uluwatu", VenueConfig> = {
   canggu: CANGGU_CONFIG,
   gilit: GILIT_CONFIG,
   "r-and-r": RR_CONFIG,
+  uluwatu: ULUWATU_CONFIG,
 };
 
-export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gilit" | "r-and-r" }) {
+export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gilit" | "r-and-r" | "uluwatu" }) {
   const venue = VENUES[venueId];
   const containerRef = useRef(null);
   const [currentStoryImg, setCurrentStoryImg] = useState(0);
@@ -77,6 +78,8 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
         ? "black-friday-gilit"
         : venue.id === "canggu"
         ? "black-friday-canggu"
+        : venue.id === "uluwatu"
+        ? "black-friday-uluwatu"
         : "black-friday-r-and-r";
 
     try {

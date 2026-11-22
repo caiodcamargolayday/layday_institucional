@@ -71,6 +71,13 @@ export function getCapiConfigs(origin: string): Array<{ pixelId: string; accessT
     }];
   }
 
+  if (origin === 'uluwatu' || origin === 'black-friday-uluwatu') {
+    return [{
+      pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU || '1188168500073960',
+      accessToken: process.env.META_ACCESS_TOKEN_LDULUWATU || 'EAANDHKnVCjkBRtY6ljG2IaZAqKuQjcADth7rJDWGlqdRzZAiz6JVY1wMDoSr7oAl3NO1zWWZAl5XSqJhZAZC82yGZCB8XOakHVwUtzMmwiAZBf',
+    }];
+  }
+
   if (origin === 'black-friday') {
     return [
       {
@@ -80,6 +87,10 @@ export function getCapiConfigs(origin: string): Array<{ pixelId: string; accessT
       {
         pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || '1264553262088469',
         accessToken: process.env.META_ACCESS_TOKEN_LDGILIT || 'EAARrizXTDwMBRuT7E0ikd5Qe0ZBdNUFV3chhnBJDBkgti4G3BIUmuaLTKLp5yZA4AWqh482CNsXlXcTU04eSrTXnhgAClqHjXoCyklubr5nI1J7D',
+      },
+      {
+        pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU || '1188168500073960',
+        accessToken: process.env.META_ACCESS_TOKEN_LDULUWATU || 'EAANDHKnVCjkBRtY6ljG2IaZAqKuQjcADth7rJDWGlqdRzZAiz6JVY1wMDoSr7oAl3NO1zWWZAl5XSqJhZAZC82yGZCB8XOakHVwUtzMmwiAZBf',
       },
     ];
   }
@@ -186,10 +197,10 @@ export function getCapiConfig(origin: string) {
       accessToken: process.env.META_ACCESS_TOKEN_CODAY,
     };
   }
-  if (origin === 'uluwatu') {
+  if (origin === 'uluwatu' || origin === 'black-friday-uluwatu') {
     return {
-      pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU,
-      accessToken: process.env.META_ACCESS_TOKEN_LDULUWATU,
+      pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU || '1188168500073960',
+      accessToken: process.env.META_ACCESS_TOKEN_LDULUWATU || 'EAANDHKnVCjkBRtY6ljG2IaZAqKuQjcADth7rJDWGlqdRzZAiz6JVY1wMDoSr7oAl3NO1zWWZAl5XSqJhZAZC82yGZCB8XOakHVwUtzMmwiAZBf',
     };
   }
   if (origin === 'vice') {

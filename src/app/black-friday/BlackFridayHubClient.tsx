@@ -79,6 +79,22 @@ const VENUES: VenueHubItem[] = [
     discount30: "IDR 168,000",
     perks: ["Boxing Ring & Gym", "Thermal Sauna", "Acoustic Capsule Pods", "Echo Beach Surf"],
   },
+  {
+    id: "uluwatu",
+    name: "Lay Day Uluwatu",
+    location: "Padang Padang, Uluwatu, Bali",
+    badge: "Cliffside Sanctuary",
+    tagline: "Industrial luxury, tropical pool sessions, Padang Padang surf breaks & clifftop rituals.",
+    image: "/lay_day_uluwatu/place 2.jpeg",
+    flyer: "/black-friday/uluwatu/flyer-30.jpg",
+    promoCode: "BLACKFRIDAY26- LDU",
+    directUrl: "https://booking.sentec.io/hotel/GURP7CNNHEEJAP?lang=en-US&cur=IDR",
+    lpUrl: "/black-friday-uluwatu",
+    standardPrice: "IDR 170,000",
+    discount25: "IDR 127,500",
+    discount30: "IDR 119,000",
+    perks: ["Swimming Pool & Bar", "Padang Padang Surf", "Capsule Beds", "Nightly Events"],
+  },
 ];
 
 export function BlackFridayHubClient() {
@@ -160,6 +176,8 @@ export function BlackFridayHubClient() {
         ? "black-friday-gilit"
         : venue.id === "canggu"
         ? "black-friday-canggu"
+        : venue.id === "uluwatu"
+        ? "black-friday-uluwatu"
         : "black-friday-r-and-r";
 
     try {

@@ -10,13 +10,17 @@ function getPixelIdsForPath(pathname: string, origin?: string | null): string[] 
   if (target.includes("black-friday-gilit")) {
     return [process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || "1264553262088469"].filter(Boolean) as string[];
   }
+  if (target.includes("black-friday-uluwatu")) {
+    return [process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU || "1188168500073960"].filter(Boolean) as string[];
+  }
   if (target.includes("black-friday-canggu") || target.includes("black-friday-r-and-r") || target.includes("black-friday-re-r")) {
     return [process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || "976155272048859"].filter(Boolean) as string[];
   }
   if (target === "/black-friday" || target === "/black-friday/") {
     const cangguId = process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || "976155272048859";
     const gilitId = process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || "1264553262088469";
-    return [cangguId, gilitId].filter(Boolean) as string[];
+    const uluwatuId = process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU || "1188168500073960";
+    return [cangguId, gilitId, uluwatuId].filter(Boolean) as string[];
   }
 
   if (target.includes("beerpong")) {
