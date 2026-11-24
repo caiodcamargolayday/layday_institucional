@@ -261,14 +261,14 @@ export function BlackFridayHubClient() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 bg-white text-black px-2 py-0.5 font-black">
               <Tag className="w-3 h-3 text-[#CC3441]" />
-              BLACK FRIDAY 2026
+              BLACK FRIDAY SALE
             </span>
-            <span className="hidden sm:inline">• 3 BALI &amp; GILI T VENUES • UP TO 30% OFF •</span>
+            <span className="hidden sm:inline">• 4 BALI &amp; GILI T VENUES • 25% OFF DIRECT SALE •</span>
           </div>
 
           <div className="flex items-center gap-2 font-mono text-[10px] md:text-xs text-white/90 ml-auto">
             <Clock className="w-3 h-3 text-[#CC3441]" />
-            <span>{timeLeft.phase}:</span>
+            <span>25% OFF SALE ACTIVE:</span>
             <strong className="text-white">
               {String(timeLeft.days).padStart(2, "0")}d : {String(timeLeft.hours).padStart(2, "0")}h : {String(timeLeft.minutes).padStart(2, "0")}m : {String(timeLeft.seconds).padStart(2, "0")}s
             </strong>
@@ -277,7 +277,7 @@ export function BlackFridayHubClient() {
       </aside>
 
       {/* Hero */}
-      <section className="relative h-[65vh] md:h-[75vh] w-full overflow-hidden flex items-center justify-center text-center px-4">
+      <section className="relative min-h-[70vh] md:min-h-[75vh] w-full overflow-hidden flex items-center justify-center text-center px-4 py-12">
         <div className="absolute inset-0 z-0">
           <Image
             src="/lay_day_canggu/beach 2.jpeg"
@@ -288,26 +288,33 @@ export function BlackFridayHubClient() {
             sizes="100vw"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/70 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/75 z-10" />
 
         <div className="relative z-20 max-w-4xl mx-auto space-y-4">
           <span className="text-white font-bold tracking-[4px] uppercase text-[10px] md:text-xs block drop-shadow-md">
-            DIRECT BOOKING BLACK FRIDAY EVENT
+            DIRECT BOOKING BLACK FRIDAY SALE
           </span>
           <h1 className="text-5xl sm:text-7xl md:text-8xl font-heading text-white tracking-widest uppercase leading-none drop-shadow-2xl">
             BLACK <span className="text-[#CC3441]">FRIDAY</span>
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
-            <span className="bg-white text-black px-3 py-1 font-heading text-xs md:text-sm font-black tracking-widest uppercase">
-              NOV 23 – 26: 25% OFF
-            </span>
-            <span className="bg-[#CC3441] text-white px-3 py-1 font-heading text-xs md:text-sm font-black tracking-widest uppercase">
-              NOV 27: 30% OFF
+            <span className="bg-[#CC3441] text-white px-4 py-1.5 font-heading text-sm md:text-base font-black tracking-widest uppercase shadow-md border border-white/20">
+              BLACK FRIDAY SALE: 25% OFF
             </span>
           </div>
-          <p className="text-white/90 text-sm md:text-lg max-w-xl mx-auto font-medium leading-relaxed drop-shadow">
-            Choose your venue below to unlock exclusive direct rates across Canggu and Gili Trawangan.
-          </p>
+
+          {/* User Requested Copy */}
+          <div className="max-w-2xl mx-auto my-3 px-2 space-y-2">
+            <h2 className="text-white font-heading text-xl sm:text-2xl md:text-3xl tracking-widest uppercase drop-shadow-md text-[#F0ECDF]">
+              THIS IS YOUR SIGN TO FINALLY BOOK THAT BALI TRIP!
+            </h2>
+            <p className="text-white/95 text-sm md:text-base font-medium leading-relaxed drop-shadow">
+              The island is calling, and there&apos;s no better time to make it happen. Book your stay at Lay Day and enjoy an exclusive Black Friday deal.
+            </p>
+            <p className="text-[#F0ECDF] bg-black/60 backdrop-blur-md px-4 py-1.5 font-bold tracking-wider text-xs md:text-sm uppercase inline-block border-l-4 border-[#CC3441]">
+              Click the link below!
+            </p>
+          </div>
         </div>
       </section>
 
@@ -382,11 +389,11 @@ export function BlackFridayHubClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {VENUES.map((venue) => (
               <div
                 key={venue.id}
-                className="bg-white flex flex-col shadow-xl border-[4px] md:border-[8px] border-white relative overflow-hidden group"
+                className="bg-white flex flex-col shadow-xl border-[4px] border-white relative overflow-hidden group"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
@@ -400,33 +407,33 @@ export function BlackFridayHubClient() {
                   </div>
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center gap-1 text-[11px] font-mono text-[#004A61]/70">
                       <MapPin className="w-3 h-3 text-[#CC3441]" />
                       <span>{venue.location}</span>
                     </div>
-                    <h3 className="text-2xl font-heading tracking-widest text-[#004A61] uppercase">
+                    <h3 className="text-xl font-heading tracking-widest text-[#004A61] uppercase leading-tight">
                       {venue.name}
                     </h3>
-                    <p className="text-xs text-[#004A61]/80 leading-relaxed">
+                    <p className="text-xs text-[#004A61]/80 leading-relaxed line-clamp-2">
                       {venue.tagline}
                     </p>
                   </div>
 
-                  {/* Pricing info */}
+                  {/* Pricing info - 25% OFF ONLY */}
                   <div className="pt-3 border-t border-[#004A61]/10 space-y-2">
                     <div className="flex justify-between items-baseline text-xs">
                       <span className="opacity-50">Standard:</span>
                       <span className="line-through opacity-50">{venue.standardPrice}</span>
                     </div>
-                    <div className="flex justify-between items-baseline text-xs font-bold text-black">
-                      <span>Nov 23-26 (25% Off):</span>
-                      <span>{venue.discount25}</span>
-                    </div>
-                    <div className="flex justify-between items-baseline text-sm font-heading font-black text-[#CC3441]">
-                      <span>Nov 27 (30% Off):</span>
-                      <span className="text-xl">{venue.discount30}</span>
+                    <div className="flex justify-between items-baseline pt-1 border-t border-zinc-100">
+                      <span className="text-xs bg-red-50 text-[#CC3441] px-1.5 py-0.5 font-black uppercase border border-red-200">
+                        SAVE 25% DIRECT:
+                      </span>
+                      <span className="text-xl font-heading font-black text-[#CC3441]">
+                        {venue.discount25}
+                      </span>
                     </div>
 
                     {/* Promo Code Box */}
@@ -446,9 +453,9 @@ export function BlackFridayHubClient() {
                     <div className="space-y-2 pt-2">
                       <Button
                         onClick={() => handleDirectBooking(venue)}
-                        className="w-full bg-[#CC3441] text-white hover:bg-black rounded-none h-12 font-bold uppercase tracking-[2px] text-xs transition-colors cursor-pointer"
+                        className="w-full bg-[#CC3441] text-white hover:bg-black rounded-none h-11 font-bold uppercase tracking-[2px] text-xs transition-colors cursor-pointer"
                       >
-                        BOOK DIRECT NOW
+                        BOOK 25% OFF DIRECT
                       </Button>
                       <Link
                         href={venue.lpUrl}

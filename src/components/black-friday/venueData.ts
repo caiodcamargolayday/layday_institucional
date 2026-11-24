@@ -101,21 +101,14 @@ export const CANGGU_CONFIG: VenueConfig = {
   storyTitle: "WHERE THE STORY",
   storyAccent: "BEGAN",
   storyText:
-    "Welcome to Lay Day, your ultimate Bali retreat! Nestled in the heart of Canggu, we offer 16 dorms and private rooms for the perfect night's rest. But that's just the beginning. Get ready to experience our legendary bar, multiple swimming pools, and a rooftop cafe. This Black Friday, unlock our steepest direct booking discounts of the year with up to 30% off.",
+    "Welcome to Lay Day, your ultimate Bali retreat! Nestled in the heart of Canggu, we offer 16 dorms and private rooms for the perfect night's rest. But that's just the beginning. Get ready to experience our legendary bar, multiple swimming pools, and a rooftop cafe. This Black Friday, unlock our steepest direct booking discounts of the year with an exclusive 25% off.",
   flyers: [
     {
-      title: "Special Week Kickoff",
-      subtitle: "Valid for bookings Nov 23 - Nov 26. Instant 25% off direct bookings.",
+      title: "Black Friday Special Sale",
+      subtitle: "Valid for bookings right now. Instant 25% off direct bookings.",
       discount: "25% OFF",
       dates: "23.11 – 26.11",
       image: "/black-friday/canggu/flyer-25.jpg",
-    },
-    {
-      title: "Black Friday Mega Drop",
-      subtitle: "The ultimate 24-hour rate drop on Nov 27. Exclusive 30% direct booking discount.",
-      discount: "30% OFF",
-      dates: "27.11 ONLY",
-      image: "/black-friday/canggu/flyer-30.jpg",
     },
   ],
   facilities: [
@@ -280,21 +273,14 @@ export const GILIT_CONFIG: VenueConfig = {
   storyTitle: "THE UNFILTERED",
   storyAccent: "GILI LIFE",
   storyText:
-    "Welcome to the island that never sleeps! Our Gili Trawangan sanctuary features a massive central pool, thatch-roof beach bar, and unforgettable social island energy. Experience crystal-clear water adventures, turtle snorkeling, and lively island nights with up to 30% direct booking savings.",
+    "Welcome to the island that never sleeps! Our Gili Trawangan sanctuary features a massive central pool, thatch-roof beach bar, and unforgettable social island energy. Experience crystal-clear water adventures, turtle snorkeling, and lively island nights with an exclusive 25% direct booking discount.",
   flyers: [
     {
-      title: "Special Week Kickoff",
-      subtitle: "Valid for bookings Nov 23 - Nov 26. Save 25% on all island dorms & private bungalows.",
+      title: "Black Friday Special Sale",
+      subtitle: "Valid for bookings right now. Save 25% on all island dorms & private bungalows.",
       discount: "25% OFF",
       dates: "23.11 – 26.11",
       image: "/black-friday/gilit/flyer-25.jpg",
-    },
-    {
-      title: "Black Friday Finale Drop",
-      subtitle: "Nov 27 peak discount drop. Save 30% direct booking on Gili Trawangan.",
-      discount: "30% OFF",
-      dates: "27.11 ONLY",
-      image: "/black-friday/gilit/flyer-30.jpg",
     },
   ],
   facilities: [
@@ -431,21 +417,14 @@ export const RR_CONFIG: VenueConfig = {
   storyTitle: "ACTIVE SURF &",
   storyAccent: "RECOVERY",
   storyText:
-    "Rhythm & Rumble redefines modern Canggu living. Located near Echo Beach, R&R blends high-performance boxing, strength conditioning, thermal saunas, and ice plunges with luxury acoustic sleeping pods. Train hard, surf legendary waves, and recharge with up to 30% direct booking savings.",
+    "Rhythm & Rumble redefines modern Canggu living. Located near Echo Beach, R&R blends high-performance boxing, strength conditioning, thermal saunas, and ice plunges with luxury acoustic sleeping pods. Train hard, surf legendary waves, and recharge with an exclusive 25% direct booking discount.",
   flyers: [
     {
-      title: "Special Week Kickoff",
-      subtitle: "Valid for bookings Nov 23 - Nov 26. 25% off high-end capsules, recovery labs & private suites.",
+      title: "Black Friday Special Sale",
+      subtitle: "Valid for bookings right now. 25% off high-end capsules, recovery labs & private suites.",
       discount: "25% OFF",
       dates: "23.11 – 26.11",
       image: "/black-friday/r-and-r/flyer-25.jpg",
-    },
-    {
-      title: "Black Friday Grand Drop",
-      subtitle: "Nov 27 ultimate drop. 30% off direct bookings at Rhythm & Rumble Canggu.",
-      discount: "30% OFF",
-      dates: "27.11 ONLY",
-      image: "/black-friday/r-and-r/flyer-30.jpg",
     },
   ],
   facilities: [
@@ -575,21 +554,14 @@ export const ULUWATU_CONFIG: VenueConfig = {
   ],
   storyTitle: "BUKIT CLIFFS",
   storyAccent: "ISLAND SANCTUARY",
-  storyText: "Perched on the limestone cliffs of Uluwatu, Lay Day Uluwatu is where tropical luxury meets Bali's best surf breaks. Spend your mornings catching world-class swells at Padang Padang and Bingin, afternoons lounging around our iconic pool, and evenings with sunset cocktails, beer pong tournaments, and the warmest community on the Bukit.",
+  storyText: "Perched on the limestone cliffs of Uluwatu, Lay Day Uluwatu is where tropical luxury meets Bali's best surf breaks. Spend your mornings catching world-class swells at Padang Padang and Bingin, afternoons lounging around our iconic pool, and evenings with sunset cocktails, beer pong tournaments, and the warmest community on the Bukit. Book direct to unlock our exclusive 25% Black Friday discount.",
   flyers: [
     {
-      title: "EARLY ACCESS DROP",
-      subtitle: "23.11 — 26.11 • LIMITED INVENTORY",
+      title: "Black Friday Special Sale",
+      subtitle: "Valid for bookings right now • Limited Inventory",
       discount: "25% OFF",
-      dates: "November 23 — 26",
+      dates: "23.11 — 26.11",
       image: "/black-friday/uluwatu/flyer-25.jpg",
-    },
-    {
-      title: "BLACK FRIDAY PEAK DROP",
-      subtitle: "27.11 ONWARDS • BIGGEST DISCOUNT",
-      discount: "30% OFF",
-      dates: "Starts November 27",
-      image: "/black-friday/uluwatu/flyer-30.jpg",
     },
   ],
   facilities: [

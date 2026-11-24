@@ -245,13 +245,13 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
               <Tag className="w-3 h-3 text-[#CC3441]" />
               BLACK FRIDAY SALE
             </span>
-            <span className="hidden sm:inline">• 25% OFF (NOV 23-26) • 30% OFF (NOV 27) •</span>
+            <span className="hidden sm:inline">• EXCLUSIVE BLACK FRIDAY DEAL: 25% OFF DIRECT BOOKING •</span>
           </div>
 
           <div className="flex items-center gap-3 ml-auto font-mono text-[10px] md:text-xs">
             <div className="hidden md:flex items-center gap-1 text-white/80">
               <Clock className="w-3 h-3 text-[#CC3441]" />
-              <span>{timeLeft.phase}:</span>
+              <span>SPECIAL 25% OFF ENDS IN:</span>
               <strong className="text-white">
                 {String(timeLeft.days).padStart(2, "0")}d : {String(timeLeft.hours).padStart(2, "0")}h : {String(timeLeft.minutes).padStart(2, "0")}m : {String(timeLeft.seconds).padStart(2, "0")}s
               </strong>
@@ -261,29 +261,29 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
               onClick={() => handleBooking()}
               className="bg-[#CC3441] text-white hover:bg-white hover:text-black transition-colors px-3 py-1 font-bold tracking-wider cursor-pointer shadow-sm"
             >
-              BOOK DIRECT &rarr;
+              BOOK DIRECT 25% OFF &rarr;
             </button>
           </div>
         </div>
       </aside>
 
       {/* 1. Hero Section */}
-      <section className="relative h-[75vh] md:h-[85vh] w-full overflow-hidden">
+      <section className="relative min-h-[85vh] md:min-h-[90vh] w-full overflow-hidden flex items-center justify-center">
         <motion.div style={{ y: heroY }} className="absolute inset-0 z-0">
           <Image
             src={venue.heroImage}
             alt={venue.name}
             fill
             priority
-            className="object-cover scale-105 brightness-[0.75] saturate-[0.9]"
+            className="object-cover scale-105 brightness-[0.70] saturate-[0.9]"
             sizes="100vw"
           />
         </motion.div>
 
         {/* Brand Vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/75 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/80 z-10" />
 
-        <div className="relative z-20 h-full flex flex-col items-center justify-center text-center px-4 py-8">
+        <div className="relative z-20 w-full flex flex-col items-center justify-center text-center px-4 py-12 md:py-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -296,27 +296,36 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
             </span>
 
             {/* Title */}
-            <h1 className="text-5xl sm:text-7xl md:text-8xl font-heading text-white tracking-widest leading-none mb-4 drop-shadow-2xl">
+            <h1 className="text-5xl sm:text-7xl md:text-8xl font-heading text-white tracking-widest leading-none mb-3 drop-shadow-2xl">
               {venue.heroTitle} <span className="text-[#CC3441]">{venue.heroAccent}</span>
             </h1>
 
-            {/* Black Friday Offer Tag */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-              <span className="bg-white text-black px-3 py-1 font-heading text-sm md:text-base font-black tracking-widest uppercase shadow-md">
-                SPECIAL WEEK: 25% OFF
-              </span>
-              <span className="bg-[#CC3441] text-white px-3 py-1 font-heading text-sm md:text-base font-black tracking-widest uppercase shadow-md">
-                BLACK FRIDAY: 30% OFF
+            {/* Black Friday Offer Tag - 25% OFF ONLY */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+              <span className="bg-[#CC3441] text-white px-4 py-1.5 font-heading text-sm md:text-base font-black tracking-widest uppercase shadow-xl border border-white/20">
+                BLACK FRIDAY SALE: 25% OFF
               </span>
             </div>
 
-            {/* Subtitle */}
-            <p className="max-w-xl mx-auto text-white/90 font-medium tracking-wide text-base md:text-lg leading-relaxed mb-6 drop-shadow">
-              {venue.heroSubtitle}
-            </p>
+            {/* User Requested Promo Copy */}
+            <div className="max-w-2xl mx-auto my-2 px-2 space-y-3">
+              <h2 className="text-white font-heading text-xl sm:text-2xl md:text-3xl tracking-widest uppercase leading-tight drop-shadow-lg text-[#F0ECDF]">
+                THIS IS YOUR SIGN TO FINALLY BOOK THAT BALI TRIP!
+              </h2>
+
+              <p className="text-white/95 font-medium tracking-wide text-sm md:text-base leading-relaxed drop-shadow">
+                The island is calling, and there&apos;s no better time to make it happen. Book your stay at {venue.id === "r-and-r" ? "Rhythm & Rumble" : "Lay Day"} and enjoy an exclusive Black Friday deal.
+              </p>
+
+              <p className="text-[#F0ECDF] bg-black/70 backdrop-blur-md px-4 py-2 font-bold tracking-wider text-xs md:text-sm uppercase inline-block border-l-4 border-[#CC3441] shadow-xl">
+                {venue.id === "uluwatu"
+                  ? "Click the link below, enter the promo code and your Black Friday discount will be automatically applied!"
+                  : "Click the link below!"}
+              </p>
+            </div>
 
             {/* Promo Code Box */}
-            <div className="inline-flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 border border-white/20 mb-8 shadow-xl">
+            <div className="inline-flex items-center gap-2 bg-black/70 backdrop-blur-md px-4 py-2 border border-white/20 my-6 shadow-xl">
               <span className="text-white/80 text-xs font-mono tracking-wider">PROMO CODE:</span>
               <code className="text-white font-mono font-black text-sm tracking-widest">
                 {venue.promoCode}
@@ -333,9 +342,9 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
             <div className="flex flex-col items-center">
               <Button
                 onClick={() => handleBooking()}
-                className="bg-[#CC3441] text-white hover:bg-white hover:text-black rounded-none h-13 px-10 md:px-14 font-bold uppercase tracking-[3px] text-xs transition-all duration-300 shadow-2xl border border-white/20 cursor-pointer"
+                className="bg-[#CC3441] text-white hover:bg-white hover:text-black rounded-none h-14 px-10 md:px-14 font-bold uppercase tracking-[3px] text-xs transition-all duration-300 shadow-2xl border border-white/20 cursor-pointer"
               >
-                CLAIM BLACK FRIDAY DISCOUNT
+                CLAIM 25% BLACK FRIDAY DISCOUNT
               </Button>
 
               <motion.div
@@ -445,14 +454,14 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
                   DIRECT SALE CONDITIONS
                 </span>
                 <h3 className="text-2xl md:text-3xl font-heading tracking-widest uppercase text-[#004A61]">
-                  THE OFFICIAL 2026 DISCOUNTS
+                  THE OFFICIAL BLACK FRIDAY 25% DISCOUNT
                 </h3>
                 <p className="text-sm leading-relaxed text-[#004A61]/80">
-                  Book directly on our official reservation engine and take advantage of our steepest rate cuts. No third-party OTA commissions.
+                  Book directly on our official reservation engine and take advantage of our exclusive 25% discount. No third-party OTA commissions.
                 </p>
               </div>
 
-              {/* Two Tiers Cards */}
+              {/* Flyer Display */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {venue.flyers.map((fl, idx) => (
                   <div
@@ -474,7 +483,7 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-mono font-bold text-[#CC3441]">{fl.dates}</span>
-                        <span className="bg-black text-white px-2 py-0.5 text-[10px] font-heading font-black">{fl.discount}</span>
+                        <span className="bg-[#CC3441] text-white px-2 py-0.5 text-[10px] font-heading font-black">{fl.discount}</span>
                       </div>
                       <h4 className="font-heading font-bold uppercase text-sm text-[#004A61] mt-1">{fl.title}</h4>
                       <p className="text-[11px] text-[#004A61]/70 mt-1 leading-snug">{fl.subtitle}</p>
@@ -493,7 +502,7 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
                   onClick={() => handleBooking()}
                   className="bg-[#CC3441] hover:bg-white hover:text-black text-white rounded-none h-12 px-8 font-bold uppercase tracking-[2px] text-xs transition-colors w-full sm:w-auto cursor-pointer"
                 >
-                  RESERVE NOW
+                  RESERVE WITH 25% OFF
                 </Button>
               </div>
 
@@ -524,10 +533,10 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
             {/* Jagged Promo Callout Box */}
             <div className="bg-white border-l-4 border-[#CC3441] p-4 text-xs md:text-sm font-medium text-[#004A61] space-y-1 shadow-sm">
               <p className="font-bold uppercase tracking-wider text-[#CC3441]">
-                Special Black Friday Direct Terms:
+                THIS IS YOUR SIGN TO FINALLY BOOK THAT BALI TRIP!
               </p>
               <p>
-                Special Week starts <strong>Nov 23 – 26</strong> for 25% off. Grand Black Friday drops <strong>Nov 27</strong> for 30% off direct bookings.
+                The island is calling! Enjoy an exclusive <strong>25% Black Friday discount</strong> automatically applied when you book direct.
               </p>
             </div>
           </motion.div>
@@ -653,13 +662,13 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
         <section className="mb-16 md:mb-24 relative">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-black text-white text-[10px] font-heading tracking-widest uppercase font-bold mb-2">
-              <span>BLACK FRIDAY DIRECT DISCOUNT SAVINGS</span>
+              <span>BLACK FRIDAY DIRECT 25% DISCOUNT SAVINGS</span>
             </div>
             <h2 className="text-2xl md:text-4xl font-heading tracking-widest uppercase">
               ACCOMMODATION <span className="text-[#CC3441]">OPTIONS</span>
             </h2>
             <p className="text-xs md:text-sm opacity-70 max-w-md mx-auto mt-2">
-              Compare standard rates against 25% Special Week and 30% Black Friday pricing.
+              Compare standard rates against our exclusive 25% Black Friday direct booking prices.
             </p>
           </div>
 
@@ -675,7 +684,7 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
                 >
                   {/* Corner Badge */}
                   <div className="absolute top-3 left-3 z-20 bg-[#CC3441] text-white px-3 py-1 font-heading text-[10px] tracking-widest uppercase font-black shadow-md border border-white">
-                    SAVE UP TO 30%
+                    SAVE 25% NOW
                   </div>
 
                   <div className="relative w-full md:w-1/2 h-[300px] md:h-[450px]">
@@ -687,26 +696,19 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
                       {room.title}
                     </h3>
 
-                    {/* Price Comparison */}
+                    {/* Price Comparison - 25% OFF ONLY */}
                     <div className="mb-4 space-y-1">
                       <div className="flex items-baseline gap-2">
                         <span className="text-xs line-through opacity-40 font-bold">{room.originalPrice}</span>
                         <span className="text-[10px] font-mono text-zinc-500 uppercase">Standard Rate</span>
                       </div>
 
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-sm font-heading font-bold text-black">{room.discount25Price}</span>
-                        <span className="text-[10px] bg-zinc-100 text-black px-1.5 py-0.5 font-bold uppercase">
-                          {room.savings25} (Nov 23-26)
-                        </span>
-                      </div>
-
                       <div className="flex items-baseline gap-2 pt-1 border-t border-zinc-100">
                         <span className="font-heading font-black text-2xl md:text-3xl text-[#CC3441]">
-                          {room.discount30Price}
+                          {room.discount25Price}
                         </span>
                         <span className="text-xs bg-red-50 text-[#CC3441] px-2 py-0.5 font-black uppercase border border-red-200">
-                          {room.savings30} (Nov 27)
+                          {room.savings25} DIRECT
                         </span>
                       </div>
                     </div>
@@ -718,7 +720,7 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
                         onClick={() => handleBooking(room.title)}
                         className="bg-[#CC3441] text-white hover:bg-black rounded-none h-12 px-8 font-bold uppercase text-xs tracking-widest transition-colors w-full sm:w-auto shadow-md cursor-pointer"
                       >
-                        BOOK WITH 30% OFF
+                        BOOK WITH 25% OFF
                       </Button>
                     </div>
                   </div>
