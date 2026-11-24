@@ -4,7 +4,7 @@ import { BlackFridayVenueLanding } from "@/components/black-friday/BlackFridayVe
 export const metadata: Metadata = {
   title: "Black Friday Sale | Lay Day Surf Hostel Gili Trawangan | Up to 30% Off Direct Booking",
   description:
-    "Official Black Friday Direct Booking Sale for Lay Day Gili T. 25% Off Nov 23-26, 30% Off Nov 27. Lagoon pool, turtle snorkeling, and unfiltered island life with promo code BLACKFRIDAY26- LDGT.",
+    "Official Black Friday Direct Booking Sale for Lay Day Gili T. 25% Off Nov 23-26, 30% Off Nov 27. Lagoon pool, turtle snorkeling, and unfiltered island life with promo code BLACKFRIDAY26.",
   openGraph: {
     title: "Black Friday 2026 | Lay Day Gili Trawangan - Save Up to 30% Direct",
     description: "Exclusive Black Friday direct booking discounts for Lay Day Gili T. Tropical central pool, thatch bar, and island adventures.",
