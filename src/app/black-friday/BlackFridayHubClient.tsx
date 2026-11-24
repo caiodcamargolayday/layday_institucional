@@ -303,17 +303,16 @@ export function BlackFridayHubClient() {
             </span>
           </div>
 
-          {/* User Requested Copy */}
-          <div className="max-w-2xl mx-auto my-3 px-2 space-y-2">
-            <h2 className="text-white font-heading text-xl sm:text-2xl md:text-3xl tracking-widest uppercase drop-shadow-md text-[#F0ECDF]">
+          {/* User Requested Copy - Centralized */}
+          <div className="w-full max-w-xl mx-auto my-3 px-3 text-center flex flex-col items-center">
+            <h2 className="text-white font-heading text-xl sm:text-2xl md:text-3xl tracking-widest uppercase drop-shadow-md text-[#F0ECDF] text-center mb-3">
               THIS IS YOUR SIGN TO FINALLY BOOK THAT BALI TRIP!
             </h2>
-            <p className="text-white/95 text-sm md:text-base font-medium leading-relaxed drop-shadow">
-              The island is calling, and there&apos;s no better time to make it happen. Book your stay at Lay Day and enjoy an exclusive Black Friday deal.
-            </p>
-            <p className="text-[#F0ECDF] bg-black/60 backdrop-blur-md px-4 py-1.5 font-bold tracking-wider text-xs md:text-sm uppercase inline-block border-l-4 border-[#CC3441]">
-              Click the link below!
-            </p>
+            <div className="w-full max-w-xs mx-auto bg-black/70 backdrop-blur-md px-4 py-2 border border-white/20 text-center shadow-xl">
+              <p className="text-[#F0ECDF] font-bold tracking-wider text-xs sm:text-sm uppercase text-center">
+                Click the link below!
+              </p>
+            </div>
           </div>
         </div>
       </section>

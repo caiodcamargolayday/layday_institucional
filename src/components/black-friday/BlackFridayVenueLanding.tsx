@@ -307,42 +307,40 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
               </span>
             </div>
 
-            {/* User Requested Promo Copy */}
-            <div className="max-w-2xl mx-auto my-2 px-2 space-y-3">
-              <h2 className="text-white font-heading text-xl sm:text-2xl md:text-3xl tracking-widest uppercase leading-tight drop-shadow-lg text-[#F0ECDF]">
+            {/* User Requested Promo Copy - Centralized for Mobile */}
+            <div className="w-full max-w-xl mx-auto my-2 px-3 text-center flex flex-col items-center">
+              <h2 className="text-white font-heading text-xl sm:text-2xl md:text-3xl tracking-widest uppercase leading-tight drop-shadow-lg text-[#F0ECDF] text-center mb-3">
                 THIS IS YOUR SIGN TO FINALLY BOOK THAT BALI TRIP!
               </h2>
 
-              <p className="text-white/95 font-medium tracking-wide text-sm md:text-base leading-relaxed drop-shadow">
-                The island is calling, and there&apos;s no better time to make it happen. Book your stay at {venue.id === "r-and-r" ? "Rhythm & Rumble" : "Lay Day"} and enjoy an exclusive Black Friday deal.
-              </p>
-
-              <p className="text-[#F0ECDF] bg-black/70 backdrop-blur-md px-4 py-2 font-bold tracking-wider text-xs md:text-sm uppercase inline-block border-l-4 border-[#CC3441] shadow-xl">
-                {venue.id === "uluwatu"
-                  ? "Click the link below, enter the promo code and your Black Friday discount will be automatically applied!"
-                  : "Click the link below!"}
-              </p>
+              <div className="w-full max-w-md mx-auto bg-black/70 backdrop-blur-md px-4 py-3 border border-white/20 text-center shadow-xl">
+                <p className="text-[#F0ECDF] font-bold tracking-wider text-xs sm:text-sm uppercase text-center leading-relaxed">
+                  {venue.id === "uluwatu"
+                    ? "Click the link below, enter the promo code and your Black Friday discount will be automatically applied!"
+                    : "Click the link below!"}
+                </p>
+              </div>
             </div>
 
-            {/* Promo Code Box */}
-            <div className="inline-flex items-center gap-2 bg-black/70 backdrop-blur-md px-4 py-2 border border-white/20 my-6 shadow-xl">
-              <span className="text-white/80 text-xs font-mono tracking-wider">PROMO CODE:</span>
+            {/* Promo Code Box - Centralized */}
+            <div className="w-full max-w-sm mx-auto flex items-center justify-center gap-2 bg-black/70 backdrop-blur-md px-4 py-2.5 border border-white/20 my-5 shadow-xl text-center">
+              <span className="text-white/80 text-[11px] sm:text-xs font-mono tracking-wider">PROMO CODE:</span>
               <code className="text-white font-mono font-black text-sm tracking-widest">
                 {venue.promoCode}
               </code>
               <button
                 onClick={handleCopyCode}
-                className="ml-2 text-[10px] bg-white text-black hover:bg-[#CC3441] hover:text-white px-2 py-0.5 uppercase font-bold tracking-wider transition-colors cursor-pointer"
+                className="ml-1 text-[10px] bg-white text-black hover:bg-[#CC3441] hover:text-white px-2.5 py-1 uppercase font-bold tracking-wider transition-colors cursor-pointer"
               >
                 {copied ? "COPIED!" : "COPY"}
               </button>
             </div>
 
-            {/* CTA Button */}
-            <div className="flex flex-col items-center">
+            {/* CTA Button - Full Centralized Width on Mobile */}
+            <div className="w-full flex flex-col items-center justify-center text-center">
               <Button
                 onClick={() => handleBooking()}
-                className="bg-[#CC3441] text-white hover:bg-white hover:text-black rounded-none h-14 px-10 md:px-14 font-bold uppercase tracking-[3px] text-xs transition-all duration-300 shadow-2xl border border-white/20 cursor-pointer"
+                className="w-full max-w-sm mx-auto bg-[#CC3441] text-white hover:bg-white hover:text-black rounded-none h-14 px-6 sm:px-10 font-bold uppercase tracking-[2px] sm:tracking-[3px] text-xs transition-all duration-300 shadow-2xl border border-white/20 cursor-pointer flex items-center justify-center text-center"
               >
                 CLAIM 25% BLACK FRIDAY DISCOUNT
               </Button>
@@ -350,7 +348,7 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
               <motion.div
                 animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="opacity-40 mt-6"
+                className="opacity-40 mt-5"
               >
                 <ChevronDown className="w-5 h-5 text-white" strokeWidth={1.5} />
               </motion.div>
@@ -530,13 +528,13 @@ export function BlackFridayVenueLanding({ venueId }: { venueId: "canggu" | "gili
               {venue.storyText}
             </p>
 
-            {/* Jagged Promo Callout Box */}
+            {/* Promo Callout Box */}
             <div className="bg-white border-l-4 border-[#CC3441] p-4 text-xs md:text-sm font-medium text-[#004A61] space-y-1 shadow-sm">
               <p className="font-bold uppercase tracking-wider text-[#CC3441]">
                 THIS IS YOUR SIGN TO FINALLY BOOK THAT BALI TRIP!
               </p>
               <p>
-                The island is calling! Enjoy an exclusive <strong>25% Black Friday discount</strong> automatically applied when you book direct.
+                Enjoy an exclusive <strong>25% Black Friday discount</strong> automatically applied when you book direct.
               </p>
             </div>
           </motion.div>
