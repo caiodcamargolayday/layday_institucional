@@ -188,7 +188,7 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
               CHRISTMAS AT LAY DAY
             </span>
             <span className="hidden sm:inline text-[#F9C6D3] truncate">
-              • {venue.shortName} • 24.12 – 25.12 • COME CELEBRATE WITH THE LAY DAY FAMILY!
+              • {venue.shortName} • 24.12 – 25.12
             </span>
           </div>
 
@@ -257,27 +257,31 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
               />
             </div>
 
-            {/* Centered Christmas Headline, Subtitle & Direct Booking CTA */}
+            {/* Centered Christmas Headline, Description & Direct Booking CTA */}
             <div className="w-full max-w-2xl mx-auto mt-6 md:mt-8 flex flex-col items-center text-center px-2">
-              <div className="inline-flex items-center gap-2 bg-[#E8192C] text-white px-4 py-1.5 font-heading text-xs md:text-sm font-black tracking-[2px] uppercase shadow-[0_0_24px_rgba(232,25,44,0.65)] mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-[#F9C6D3] shrink-0" />
-                <span>COME CELEBRATE CHRISTMAS WITH THE LAY DAY FAMILY!</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading text-white tracking-widest leading-tight mb-3 drop-shadow-lg uppercase">
-                CHRISTMAS AT <span className="text-[#F9C6D3]">{venue.name}</span>
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading text-white tracking-widest leading-tight mb-4 drop-shadow-lg uppercase">
+                CHRISTMAS AT{" "}
+                <span className="text-[#F9C6D3] inline-block whitespace-nowrap">{venue.name}</span>
               </h1>
 
-              <p className="max-w-xl mx-auto text-white/90 font-medium tracking-wide text-sm md:text-base leading-relaxed mb-6">
-                {venue.heroSubtitle}
-              </p>
+              <div className="max-w-xl mx-auto text-white/95 font-medium tracking-wide text-sm md:text-base leading-relaxed space-y-3 mb-7">
+                <p className="font-bold text-base md:text-lg text-[#F9C6D3]">
+                  This Christmas, make Bali your home. 🎄
+                </p>
+                <p>
+                  Escape to paradise, celebrate with the family you choose and enjoy two days of friends, good food, music, pool parties and Christmas fun.
+                </p>
+                <p>
+                  Whether you&apos;re away from home or just looking for a different kind of Christmas, there&apos;s a place for you at Lay Day.
+                </p>
+              </div>
 
               <div className="w-full flex flex-col items-center">
                 <Button
                   onClick={() => handleBooking()}
                   className="w-full sm:w-auto bg-[#E8192C] text-white hover:bg-[#F9C6D3] hover:text-[#14434A] rounded-none h-14 px-10 md:px-14 font-heading font-black uppercase tracking-[3px] text-xs md:text-sm transition-all duration-300 shadow-2xl border-2 border-white/25 cursor-pointer"
                 >
-                  {venue.ctaLabel}
+                  BOOK YOUR STAY NOW!
                 </Button>
 
                 <motion.div
