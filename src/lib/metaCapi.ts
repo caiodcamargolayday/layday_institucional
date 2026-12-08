@@ -58,20 +58,20 @@ export function getCapiConfigs(origin: string): Array<{ pixelId: string; accessT
     }];
   }
 
-  if (origin === 'canggu' || origin === 'halloween-canggu-lp' || origin === 'halloween-direct-booking-canggu' || origin === 'black-friday-canggu' || origin === 'black-friday-r-and-r' || origin === 'black-friday-re-r' || origin === 'r-and-r' || origin === 'r_and_r' || origin === 're-r') {
+  if (origin === 'canggu' || origin === 'halloween-canggu-lp' || origin === 'halloween-direct-booking-canggu' || origin === 'black-friday-canggu' || origin === 'black-friday-r-and-r' || origin === 'black-friday-re-r' || origin === 'r-and-r' || origin === 'r_and_r' || origin === 're-r' || origin === 'christmas-canggu') {
     const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || '976155272048859';
     const accessToken = process.env.META_ACCESS_TOKEN_LDCANGGU || 'EAAYA08KKYP4BRh8JT9GjVyPW6AzZAaBs30otgl6b3x77Ko0c6xHGtJCC0syLfdJYsM9MymdrWw3j6X7b4EW2tfh5yQ68ZBW0QxbvcYUoxZA8z57';
     return [{ pixelId, accessToken }];
   }
 
-  if (origin === 'gilit' || origin === 'black-friday-gilit') {
+  if (origin === 'gilit' || origin === 'black-friday-gilit' || origin === 'christmas-gilit') {
     return [{
       pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || '1264553262088469',
       accessToken: process.env.META_ACCESS_TOKEN_LDGILIT || 'EAARrizXTDwMBRuT7E0ikd5Qe0ZBdNUFV3chhnBJDBkgti4G3BIUmuaLTKLp5yZA4AWqh482CNsXlXcTU04eSrTXnhgAClqHjXoCyklubr5nI1J7D',
     }];
   }
 
-  if (origin === 'uluwatu' || origin === 'black-friday-uluwatu') {
+  if (origin === 'uluwatu' || origin === 'black-friday-uluwatu' || origin === 'christmas-uluwatu') {
     return [{
       pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU || '1188168500073960',
       accessToken: process.env.META_ACCESS_TOKEN_LDULUWATU || 'EAANDHKnVCjkBRtY6ljG2IaZAqKuQjcADth7rJDWGlqdRzZAiz6JVY1wMDoSr7oAl3NO1zWWZAl5XSqJhZAZC82yGZCB8XOakHVwUtzMmwiAZBf',
@@ -124,7 +124,7 @@ export function getCapiConfigs(origin: string): Array<{ pixelId: string; accessT
 }
 
 export function getCapiConfig(origin: string) {
-  if (origin === 'canggu' || origin === 'halloween-canggu-lp' || origin === 'halloween-direct-booking-canggu' || origin === 'black-friday-canggu' || origin === 'black-friday-r-and-r' || origin === 'black-friday-re-r' || origin === 'r-and-r' || origin === 'r_and_r' || origin === 're-r') {
+  if (origin === 'canggu' || origin === 'halloween-canggu-lp' || origin === 'halloween-direct-booking-canggu' || origin === 'black-friday-canggu' || origin === 'black-friday-r-and-r' || origin === 'black-friday-re-r' || origin === 'r-and-r' || origin === 'r_and_r' || origin === 're-r' || origin === 'christmas-canggu') {
     return {
       pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDCANGGU || '976155272048859',
       accessToken: process.env.META_ACCESS_TOKEN_LDCANGGU || 'EAAYA08KKYP4BRh8JT9GjVyPW6AzZAaBs30otgl6b3x77Ko0c6xHGtJCC0syLfdJYsM9MymdrWw3j6X7b4EW2tfh5yQ68ZBW0QxbvcYUoxZA8z57',
@@ -185,7 +185,7 @@ export function getCapiConfig(origin: string) {
       accessToken: process.env.META_ACCESS_TOKEN_ANNIVERSARY_ULUWATU || 'EAANDHKnVCjkBSYuAMjZB7EuU74wc0r5YrDZAlmrtkgxZByC8MDfivPsKzG4NcW7Du42Lmu38z6MPvi84mxWX2X3mcPGkMVqru5smb8hDwp3sKVIQbZAj1WzT7sG2MAhV5rsCBSxicf48IA9oll2Ct0TSqz3HK46oZB1xZBcEnmLNQ2pDHN1vRQsLHSznN6SAZDZD',
     };
   }
-  if (origin === 'gilit' || origin === 'black-friday-gilit') {
+  if (origin === 'gilit' || origin === 'black-friday-gilit' || origin === 'christmas-gilit') {
     return {
       pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || '1264553262088469',
       accessToken: process.env.META_ACCESS_TOKEN_LDGILIT || 'EAARrizXTDwMBRuT7E0ikd5Qe0ZBdNUFV3chhnBJDBkgti4G3BIUmuaLTKLp5yZA4AWqh482CNsXlXcTU04eSrTXnhgAClqHjXoCyklubr5nI1J7D',
@@ -197,7 +197,7 @@ export function getCapiConfig(origin: string) {
       accessToken: process.env.META_ACCESS_TOKEN_CODAY,
     };
   }
-  if (origin === 'uluwatu' || origin === 'black-friday-uluwatu') {
+  if (origin === 'uluwatu' || origin === 'black-friday-uluwatu' || origin === 'christmas-uluwatu') {
     return {
       pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU || '1188168500073960',
       accessToken: process.env.META_ACCESS_TOKEN_LDULUWATU || 'EAANDHKnVCjkBRtY6ljG2IaZAqKuQjcADth7rJDWGlqdRzZAiz6JVY1wMDoSr7oAl3NO1zWWZAl5XSqJhZAZC82yGZCB8XOakHVwUtzMmwiAZBf',

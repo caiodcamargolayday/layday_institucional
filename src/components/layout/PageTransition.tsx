@@ -17,6 +17,8 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/halloween-canggu") ||
     pathname.startsWith("/halloween-gilit") ||
     pathname.startsWith("/halloween-uluwatu") ||
+    pathname.startsWith("/black-friday") ||
+    pathname.startsWith("/christmas-") ||
     pathname.startsWith("/hiring-marketing-manager") ||
     pathname.endsWith("-lp");
 

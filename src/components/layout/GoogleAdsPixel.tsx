@@ -14,7 +14,7 @@ export function GoogleAdsPixel() {
 
     if (pathname.includes("coday")) {
       pixelId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID_CODAY_ULUWATU;
-    } else if (pathname.includes("layday-uluwatu")) {
+    } else if (pathname.includes("layday-uluwatu") || pathname.includes("christmas-uluwatu") || pathname.includes("black-friday-uluwatu")) {
       pixelId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID_LAYDAY_ULUWATU;
     } else if (pathname.includes("gilit")) {
       pixelId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID_GILIT;
