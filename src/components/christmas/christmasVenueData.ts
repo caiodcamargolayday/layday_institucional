@@ -18,7 +18,29 @@ export interface RoomData {
   image: string;
   title: string;
   price: string;
+  originalPrice?: string;
+  discountLabel?: string;
+  priceNote?: string;
   details: string;
+}
+
+export interface ChristmasPromoOffer {
+  bookingUrl: string;
+  promoCode: string;
+  badge: string;
+  headlineTop: string;
+  headlineHighlight: string;
+  subHeadline: string;
+  checkInNote: string;
+  shortCheckInNote: string;
+  offerImageFeed: string;
+  offerImageStory: string;
+  topBarText: string;
+  ctaLabel: string;
+  roomCtaLabel: string;
+  conditionsTitle: string;
+  conditionsText: string;
+  finalCtaSubtext: string;
 }
 
 export interface DestinationData {
@@ -67,6 +89,7 @@ export interface ChristmasVenueConfig {
   ctaLabel: string;
   finalCtaTitle: string;
   finalCtaAccent: string;
+  promoOffer?: ChristmasPromoOffer;
 }
 
 export const CHRISTMAS_VENUES: Record<ChristmasVenueId, ChristmasVenueConfig> = {
@@ -91,7 +114,7 @@ export const CHRISTMAS_VENUES: Record<ChristmasVenueId, ChristmasVenueConfig> = 
       {
         date: "25.12",
         label: "Christmas Day",
-        time: "FROM 1 PM",
+        time: "FROM 12 PM",
         items: ["Pool Party", "BBQ", "Beer Pong & Games"],
       },
     ],
@@ -222,13 +245,33 @@ export const CHRISTMAS_VENUES: Record<ChristmasVenueId, ChristmasVenueConfig> = 
     id: "gilit",
     name: "Lay Day Gili T",
     shortName: "GILI T.",
-    eyebrow: "LAY DAY GILI T. PRESENTS • 24.12 – 25.12",
-    heroSubtitle: "Experience the legendary island life. Spend Christmas in paradise with pool parties, BBQ, and the Lay Day family on Gili Trawangan.",
+    eyebrow: "LAY DAY GILI T. • CHRISTMAS ROOM PROMO",
+    heroSubtitle: "Stay 3 nights on Gili Trawangan and get 30% off your Christmas stay. Valid for check-ins Dec 22nd, 23rd & 24th.",
     bannerDesktop: "/christmas-2026/gilit-banner-tv.png",
     bannerMobile: "/christmas-2026/gilit-flyer-igf.png",
     sharedPoster: "/christmas-2026/shared-igf.png",
     heroBackdrop: "/layday_gilit/hero_gilit_oficial.jpeg",
     finalCtaImage: "/layday_gilit/layday_gilit_picture 5.jpg",
+    promoOffer: {
+      bookingUrl: "https://hotels.cloudbeds.com/reservation/4fbPDV#promo=CHRISTMAS2026",
+      promoCode: "CHRISTMAS2026",
+      badge: "LIMITED OFFER!",
+      headlineTop: "CHRISTMAS IN",
+      headlineHighlight: "GILI T",
+      subHeadline: "STAY 3 NIGHTS • GET 30% OFF",
+      checkInNote: "*Check-ins: Dec 22nd, 23rd & 24th",
+      shortCheckInNote: "Check-ins Dec 22, 23 & 24",
+      offerImageFeed: "/christmas-2026/gilit-offer-igf.jpg",
+      offerImageStory: "/christmas-2026/gilit-offer-igs.jpg",
+      topBarText: "STAY 3 NIGHTS, GET 30% OFF • CHECK-INS DEC 22, 23 & 24",
+      ctaLabel: "CLAIM 30% OFF • BOOK NOW",
+      roomCtaLabel: "BOOK WITH 30% OFF",
+      conditionsTitle: "Christmas Room Offer Conditions",
+      conditionsText:
+        "Stay 3 nights to unlock 30% off all dorms and private rooms. Valid for check-ins on Dec 22nd, 23rd & 24th. Promo code CHRISTMAS2026 is automatically applied when you book through this page.",
+      finalCtaSubtext:
+        "Valid for 3-night stays checking in Dec 22nd, 23rd & 24th. Code CHRISTMAS2026 is automatically applied when you book direct.",
+    },
     schedule: [
       {
         date: "24.12",
@@ -259,11 +302,11 @@ export const CHRISTMAS_VENUES: Record<ChristmasVenueId, ChristmasVenueConfig> = 
       "/layday_gilit/layday_gilit_picture 5.jpg",
       "/lay_day_gilit/outdoor space.jpeg",
     ],
-    storyBadge: "Christmas • Island Vibes",
+    storyBadge: "Limited Offer • Stay 3 Nights, Get 30% Off",
     storyTitle: "THE UNFILTERED",
     storyAccent: "GILI LIFE",
     storyText:
-      "Welcome to the island that never sleeps. Our Gili Trawangan sanctuary is built for the social traveler — with a massive central pool, tropical beach bar, and unforgettable island energy. Celebrate Christmas with our family: Christmas Dinner, Secret Santa, Music Bingo, Pool Party, BBQ, and Beer Pong under the palms.",
+      "Welcome to the island that never sleeps — this Christmas, stay 3 nights at our Gili Trawangan sanctuary and enjoy 30% off all dorms and private rooms (check-ins Dec 22nd, 23rd & 24th). Dive into our massive central pool, tropical beach bar, and two full days of Lay Day Christmas celebrations: Christmas Dinner, Secret Santa, Music Bingo, Pool Party, BBQ, and Beer Pong under the palms.",
     facilities: [
       { icon: Utensils, label: "Restaurant" },
       { icon: Coffee, label: "Coffee Shop" },
@@ -297,25 +340,37 @@ export const CHRISTMAS_VENUES: Record<ChristmasVenueId, ChristmasVenueConfig> = 
       {
         image: "/layday_gilit/room_160k.jpeg",
         title: "STANDARD 1 BED MIXED DORM",
-        price: "IDR 160,000",
+        originalPrice: "IDR 160,000",
+        price: "IDR 112,000",
+        discountLabel: "SAVE 30%",
+        priceNote: "*Valid for 3-night check-ins Dec 22nd, 23rd & 24th",
         details: "Sleeps 1 | Single Bed | Ensuite Bathroom",
       },
       {
         image: "/layday_gilit/room_200k.jpeg",
         title: "STANDARD 2 BED MIXED DORM",
-        price: "IDR 200,000",
+        originalPrice: "IDR 200,000",
+        price: "IDR 140,000",
+        discountLabel: "SAVE 30%",
+        priceNote: "*Valid for 3-night check-ins Dec 22nd, 23rd & 24th",
         details: "Sleeps 1 | Single Bed | Ensuite Bathroom",
       },
       {
         image: "/layday_gilit/room_800k.jpeg",
         title: "PRIVATE ROOM",
-        price: "IDR 800,000",
+        originalPrice: "IDR 800,000",
+        price: "IDR 560,000",
+        discountLabel: "SAVE 30%",
+        priceNote: "*Valid for 3-night check-ins Dec 22nd, 23rd & 24th",
         details: "Sleeps 2 | Double Bed | Ensuite Bathroom",
       },
       {
         image: "/layday_gilit/room_900k.jpeg",
         title: "PREMIUM PRIVATE ROOM",
-        price: "IDR 900,000",
+        originalPrice: "IDR 900,000",
+        price: "IDR 630,000",
+        discountLabel: "SAVE 30%",
+        priceNote: "*Valid for 3-night check-ins Dec 22nd, 23rd & 24th",
         details: "Sleeps 2 | Double Bed | Ensuite Bathroom",
       },
     ],
@@ -343,9 +398,9 @@ export const CHRISTMAS_VENUES: Record<ChristmasVenueId, ChristmasVenueConfig> = 
     ],
     mapEmbedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=116.0200%2C-8.3650%2C116.0550%2C-8.3400&layer=mapnik&marker=-8.3508%2C116.0383",
     mapTitle: "Lay Day Gili T Map",
-    ctaLabel: "BOOK YOUR CHRISTMAS STAY",
-    finalCtaTitle: "READY FOR CHRISTMAS",
-    finalCtaAccent: "ON THE ISLAND?",
+    ctaLabel: "CLAIM 30% OFF • BOOK NOW",
+    finalCtaTitle: "STAY 3 NIGHTS,",
+    finalCtaAccent: "GET 30% OFF",
   },
 
   uluwatu: {

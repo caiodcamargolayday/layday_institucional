@@ -13,6 +13,9 @@ import {
   Sparkles,
   Calendar,
   Maximize2,
+  Tag,
+  Copy,
+  Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildCloudbedsUrl, getAttributionParams } from "@/lib/tracking";
@@ -20,11 +23,20 @@ import { CHRISTMAS_VENUES, ChristmasVenueId } from "./christmasVenueData";
 
 export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }) {
   const venue = CHRISTMAS_VENUES[venueId];
+  const promo = venue.promoOffer;
   const containerRef = useRef(null);
   const [currentStoryImg, setCurrentStoryImg] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentFacilityImg, setCurrentFacilityImg] = useState(0);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const handleCopyCode = () => {
+    if (!promo?.promoCode) return;
+    navigator.clipboard.writeText(promo.promoCode).catch(() => {});
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2500);
+  };
 
   // Exact same direct booking destination links + tracking as the standard direct booking LPs
   const handleBooking = (roomTitle?: string) => {
@@ -43,8 +55,11 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
         "track",
         "InitiateCheckout",
         {
-          content_name: `${venue.name} - Christmas 2026 Direct Booking`,
+          content_name: promo
+            ? `${venue.name} - Christmas 2026 30% Off Direct Booking`
+            : `${venue.name} - Christmas 2026 Direct Booking`,
           currency: "IDR",
+          ...(promo ? { promo: promo.promoCode } : {}),
         },
         { eventID: eventId }
       );
@@ -61,7 +76,7 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
           eventSourceUrl: window.location.href,
           fbp,
           fbc,
-          contentName: `${venue.name} - ${roomTitle || "Christmas 2026 Direct Booking"}`,
+          contentName: `${venue.name} - ${roomTitle || (promo ? "Christmas 2026 30% Off Direct Booking" : "Christmas 2026 Direct Booking")}`,
           origin: capiOrigin,
           currency: "IDR",
           value: 0,
@@ -85,6 +100,7 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
       }
       (window as any).gtag("event", "begin_checkout", {
         currency: "IDR",
+        ...(promo ? { promo_code: promo.promoCode } : {}),
         items: [{ item_name: `${venue.name} - ${roomTitle || "Christmas 2026"}` }],
       });
     }
@@ -95,15 +111,25 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
       event: "begin_checkout",
       venue: venue.id,
       campaign: "christmas-2026",
+      ...(promo ? { promo: promo.promoCode, discount: "30%" } : {}),
       ecommerce: {
         currency: "IDR",
         items: [{ item_name: `${venue.name} - Christmas 2026` }],
       },
     });
 
-    // 5. Open exact same destination URL as the normal direct booking LP
+    // 5. Open destination booking URL (with venue-specific promo URL when configured)
     try {
-      if (venue.id === "uluwatu") {
+      if (promo?.bookingUrl) {
+        const [basePart, hashPart] = promo.bookingUrl.split("#");
+        const url = new URL(basePart);
+        const attribution = getAttributionParams();
+        Object.entries(attribution).forEach(([key, val]) => {
+          if (val) url.searchParams.set(key, val);
+        });
+        const finalUrl = hashPart ? `${url.toString()}#${hashPart}` : url.toString();
+        window.open(finalUrl, "_blank");
+      } else if (venue.id === "uluwatu") {
         const url = new URL("https://booking.sentec.io/hotel/GURP7CNNHEEJAP");
         const attribution = getAttributionParams();
         const keep = [
@@ -127,7 +153,9 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
         window.open(targetUrl, "_blank");
       }
     } catch {
-      if (venue.id === "uluwatu") {
+      if (promo?.bookingUrl) {
+        window.open(promo.bookingUrl, "_blank");
+      } else if (venue.id === "uluwatu") {
         window.open("https://booking.sentec.io/hotel/GURP7CNNHEEJAP", "_blank");
       } else if (venue.id === "gilit") {
         window.open("https://hotels.cloudbeds.com/en/reservation/4fbPDV?currency=idr", "_blank");
@@ -184,11 +212,20 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 text-[10px] md:text-xs font-heading tracking-widest uppercase font-bold">
           <div className="flex items-center gap-2 min-w-0">
             <span className="inline-flex items-center gap-1 bg-[#E8192C] text-white px-2.5 py-0.5 font-black shrink-0 shadow-sm">
-              <Sparkles className="w-3 h-3 text-[#F9C6D3]" />
-              CHRISTMAS AT LAY DAY
+              {promo ? (
+                <>
+                  <Tag className="w-3 h-3 text-[#F9C6D3]" />
+                  30% OFF • {promo.badge}
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-3 h-3 text-[#F9C6D3]" />
+                  CHRISTMAS AT LAY DAY
+                </>
+              )}
             </span>
             <span className="hidden sm:inline text-[#F9C6D3] truncate">
-              • {venue.shortName} • 24.12 – 25.12
+              {promo ? `• ${promo.topBarText}` : `• ${venue.shortName} • 24.12 – 25.12`}
             </span>
           </div>
 
@@ -196,12 +233,12 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
             onClick={() => handleBooking()}
             className="bg-[#F9C6D3] text-[#14434A] hover:bg-[#E8192C] hover:text-white transition-colors px-3.5 py-1 font-black tracking-wider cursor-pointer shrink-0 shadow-sm"
           >
-            BOOK NOW &rarr;
+            {promo ? "CLAIM 30% OFF" : "BOOK NOW"} &rarr;
           </button>
         </div>
       </aside>
 
-      {/* 1. Hero Section — Christmas 2026 Visual ID + Official Venue Christmas Banner */}
+      {/* 1. Hero Section — Christmas 2026 Visual ID */}
       <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#3B7C82] via-[#316E74] to-[#1D5258]">
         {/* Subtle vintage grain & festive glow accents matching the Christmas artwork */}
         <div
@@ -212,89 +249,203 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
           }}
         />
 
-        <div className="relative z-20 max-w-6xl mx-auto px-4 pt-6 pb-10 md:pt-10 md:pb-14 flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="w-full flex flex-col items-center"
-          >
-            {/* Eyebrow */}
-            <span className="text-[#F9C6D3] font-bold tracking-[3px] md:tracking-[4px] uppercase text-[10px] md:text-xs mb-4 block drop-shadow">
-              {venue.eyebrow}
-            </span>
-
-            {/* Official Venue Christmas Banner — Desktop (16:9 TV Banner) */}
-            <div
-              onClick={() => setLightboxImage(venue.bannerDesktop)}
-              className="hidden md:block relative w-full max-w-5xl aspect-[16/9] border-[6px] border-white/95 shadow-[0_24px_60px_rgba(0,0,0,0.35)] overflow-hidden cursor-pointer group bg-[#38777D]"
+        {promo ? (
+          <div className="relative z-20 max-w-6xl mx-auto px-4 pt-6 pb-10 md:pt-12 md:pb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
             >
-              <Image
-                src={venue.bannerDesktop}
-                alt={`Christmas at ${venue.name} — 24.12 & 25.12`}
-                fill
-                priority
-                className="object-cover group-hover:scale-[1.01] transition-transform duration-700"
-                sizes="(min-width: 768px) 1024px, 100vw"
-              />
-              <div className="absolute bottom-3 right-3 bg-[#14434A]/85 text-[#F9C6D3] px-2.5 py-1 text-[10px] font-mono uppercase flex items-center gap-1.5 backdrop-blur-sm opacity-80 group-hover:opacity-100 transition-opacity">
-                <Maximize2 className="w-3 h-3" /> VIEW FULL BANNER
+              {/* Offer Artwork Poster (Uncropped 4:5 Feed Artwork on Desktop & Mobile) */}
+              <div className="lg:col-span-5 flex flex-col items-center">
+                <div
+                  onClick={() => setLightboxImage(promo.offerImageFeed)}
+                  className="relative w-full max-w-[420px] aspect-[4/5] border-[5px] md:border-[6px] border-white/95 shadow-[0_24px_60px_rgba(0,0,0,0.38)] overflow-hidden cursor-pointer group bg-[#38777D]"
+                >
+                  <Image
+                    src={promo.offerImageFeed}
+                    alt={`${promo.headlineTop} ${promo.headlineHighlight} — ${promo.subHeadline}`}
+                    fill
+                    priority
+                    className="object-cover group-hover:scale-[1.015] transition-transform duration-700"
+                    sizes="(max-width: 1023px) 95vw, 420px"
+                  />
+                  <div className="absolute bottom-3 right-3 bg-[#14434A]/85 text-[#F9C6D3] px-2.5 py-1 text-[10px] font-mono uppercase flex items-center gap-1.5 backdrop-blur-sm opacity-85 group-hover:opacity-100 transition-opacity">
+                    <Maximize2 className="w-3 h-3" /> VIEW FULL OFFER
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {/* Official Venue Christmas Banner — Mobile (4:5 IG Feed Poster, 100% Uncropped & Centered) */}
-            <div
-              onClick={() => setLightboxImage(venue.bannerMobile)}
-              className="block md:hidden relative w-full max-w-[420px] aspect-[4/5] border-[4px] border-white/95 shadow-[0_18px_45px_rgba(0,0,0,0.35)] overflow-hidden cursor-pointer bg-[#38777D]"
+              {/* Offer Copy, Deal Callout, Promo Code & Direct Booking CTA */}
+              <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
+                  <span className="bg-[#F9C6D3] text-[#14434A] px-3 py-1 font-heading font-black text-[10px] md:text-xs tracking-[2px] uppercase shadow-md">
+                    {promo.badge}
+                  </span>
+                  <span className="text-[#F9C6D3] font-bold tracking-[3px] uppercase text-[10px] md:text-xs drop-shadow">
+                    {venue.eyebrow}
+                  </span>
+                </div>
+
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading text-white tracking-widest leading-[1.05] mb-5 drop-shadow-lg uppercase">
+                  {promo.headlineTop}{" "}
+                  <span className="text-[#F9C6D3] block sm:inline">{promo.headlineHighlight}</span>
+                </h1>
+
+                {/* Main Offer Box matching the Creative */}
+                <div className="w-full max-w-xl bg-[#14434A]/65 backdrop-blur-sm border-2 border-[#F9C6D3]/60 p-5 md:p-6 shadow-2xl mb-6">
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-2">
+                    <span className="text-white font-heading text-xl sm:text-2xl md:text-3xl font-black tracking-wider uppercase">
+                      STAY 3 NIGHTS
+                    </span>
+                    <span className="bg-[#E8192C] text-white px-3.5 py-1 font-heading text-xl sm:text-2xl md:text-3xl font-black tracking-wider uppercase shadow-lg border border-white/40">
+                      GET 30% OFF
+                    </span>
+                  </div>
+
+                  <p className="text-[#F9C6D3] font-heading font-bold tracking-[2px] uppercase text-xs md:text-sm mt-2">
+                    {promo.checkInNote}
+                  </p>
+
+                  {/* Auto-applied Promo Code Pill */}
+                  <div className="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center justify-center lg:justify-between gap-3">
+                    <div className="flex items-center gap-2 text-xs text-white/90">
+                      <Tag className="w-3.5 h-3.5 text-[#F9C6D3] shrink-0" />
+                      <span className="uppercase tracking-wider font-semibold">Promo Code:</span>
+                      <button
+                        type="button"
+                        onClick={handleCopyCode}
+                        className="inline-flex items-center gap-1.5 bg-white text-[#14434A] hover:bg-[#F9C6D3] transition-colors px-2.5 py-1 font-mono font-black tracking-widest text-xs cursor-pointer"
+                        title="Copy promo code"
+                      >
+                        {promo.promoCode}
+                        {copiedCode ? (
+                          <Check className="w-3.5 h-3.5 text-[#14434A]" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5 text-[#14434A]/70" />
+                        )}
+                      </button>
+                    </div>
+                    <span className="text-[11px] text-[#F9C6D3] font-medium">
+                      {copiedCode ? "Code copied!" : "Auto-applied via booking link"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="max-w-xl text-white/95 font-medium tracking-wide text-sm md:text-base leading-relaxed space-y-2.5 mb-7">
+                  <p className="font-bold text-base md:text-lg text-[#F9C6D3]">
+                    This Christmas, make Gili T your home. 🎄
+                  </p>
+                  <p>
+                    Escape to island paradise, celebrate with the Lay Day family and enjoy two days of Christmas Dinner, Secret Santa, Music Bingo, Pool Party, BBQ &amp; Games — with 30% off your 3-night stay.
+                  </p>
+                </div>
+
+                <div className="w-full flex flex-col items-center lg:items-start">
+                  <Button
+                    onClick={() => handleBooking()}
+                    className="w-full sm:w-auto bg-[#E8192C] text-white hover:bg-[#F9C6D3] hover:text-[#14434A] rounded-none h-14 px-10 md:px-14 font-heading font-black uppercase tracking-[3px] text-xs md:text-sm transition-all duration-300 shadow-2xl border-2 border-white/30 cursor-pointer"
+                  >
+                    {promo.ctaLabel}
+                  </Button>
+
+                  <motion.div
+                    animate={{ y: [0, 8, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="opacity-60 mt-6 lg:self-center"
+                  >
+                    <ChevronDown className="w-5 h-5 text-[#F9C6D3]" strokeWidth={1.75} />
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        ) : (
+          <div className="relative z-20 max-w-6xl mx-auto px-4 pt-6 pb-10 md:pt-10 md:pb-14 flex flex-col items-center text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="w-full flex flex-col items-center"
             >
-              <Image
-                src={venue.bannerMobile}
-                alt={`Christmas at ${venue.name} — 24.12 & 25.12`}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 767px) 95vw, 420px"
-              />
-            </div>
+              {/* Eyebrow */}
+              <span className="text-[#F9C6D3] font-bold tracking-[3px] md:tracking-[4px] uppercase text-[10px] md:text-xs mb-4 block drop-shadow">
+                {venue.eyebrow}
+              </span>
 
-            {/* Centered Christmas Headline, Description & Direct Booking CTA */}
-            <div className="w-full max-w-2xl mx-auto mt-6 md:mt-8 flex flex-col items-center text-center px-2">
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading text-white tracking-widest leading-tight mb-4 drop-shadow-lg uppercase">
-                CHRISTMAS AT{" "}
-                <span className="text-[#F9C6D3] inline-block whitespace-nowrap">{venue.name}</span>
-              </h1>
-
-              <div className="max-w-xl mx-auto text-white/95 font-medium tracking-wide text-sm md:text-base leading-relaxed space-y-3 mb-7">
-                <p className="font-bold text-base md:text-lg text-[#F9C6D3]">
-                  This Christmas, make Bali your home. 🎄
-                </p>
-                <p>
-                  Escape to paradise, celebrate with the family you choose and enjoy two days of friends, good food, music, pool parties and Christmas fun.
-                </p>
-                <p>
-                  Whether you&apos;re away from home or just looking for a different kind of Christmas, there&apos;s a place for you at Lay Day.
-                </p>
+              {/* Official Venue Christmas Banner — Desktop (16:9 TV Banner) */}
+              <div
+                onClick={() => setLightboxImage(venue.bannerDesktop)}
+                className="hidden md:block relative w-full max-w-5xl aspect-[16/9] border-[6px] border-white/95 shadow-[0_24px_60px_rgba(0,0,0,0.35)] overflow-hidden cursor-pointer group bg-[#38777D]"
+              >
+                <Image
+                  src={venue.bannerDesktop}
+                  alt={`Christmas at ${venue.name} — 24.12 & 25.12`}
+                  fill
+                  priority
+                  className="object-cover group-hover:scale-[1.01] transition-transform duration-700"
+                  sizes="(min-width: 768px) 1024px, 100vw"
+                />
+                <div className="absolute bottom-3 right-3 bg-[#14434A]/85 text-[#F9C6D3] px-2.5 py-1 text-[10px] font-mono uppercase flex items-center gap-1.5 backdrop-blur-sm opacity-80 group-hover:opacity-100 transition-opacity">
+                  <Maximize2 className="w-3 h-3" /> VIEW FULL BANNER
+                </div>
               </div>
 
-              <div className="w-full flex flex-col items-center">
-                <Button
-                  onClick={() => handleBooking()}
-                  className="w-full sm:w-auto bg-[#E8192C] text-white hover:bg-[#F9C6D3] hover:text-[#14434A] rounded-none h-14 px-10 md:px-14 font-heading font-black uppercase tracking-[3px] text-xs md:text-sm transition-all duration-300 shadow-2xl border-2 border-white/25 cursor-pointer"
-                >
-                  BOOK YOUR STAY NOW!
-                </Button>
-
-                <motion.div
-                  animate={{ y: [0, 8, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="opacity-60 mt-6"
-                >
-                  <ChevronDown className="w-5 h-5 text-[#F9C6D3]" strokeWidth={1.75} />
-                </motion.div>
+              {/* Official Venue Christmas Banner — Mobile (4:5 IG Feed Poster, 100% Uncropped & Centered) */}
+              <div
+                onClick={() => setLightboxImage(venue.bannerMobile)}
+                className="block md:hidden relative w-full max-w-[420px] aspect-[4/5] border-[4px] border-white/95 shadow-[0_18px_45px_rgba(0,0,0,0.35)] overflow-hidden cursor-pointer bg-[#38777D]"
+              >
+                <Image
+                  src={venue.bannerMobile}
+                  alt={`Christmas at ${venue.name} — 24.12 & 25.12`}
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 767px) 95vw, 420px"
+                />
               </div>
-            </div>
-          </motion.div>
-        </div>
+
+              {/* Centered Christmas Headline, Description & Direct Booking CTA */}
+              <div className="w-full max-w-2xl mx-auto mt-6 md:mt-8 flex flex-col items-center text-center px-2">
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading text-white tracking-widest leading-tight mb-4 drop-shadow-lg uppercase">
+                  CHRISTMAS AT{" "}
+                  <span className="text-[#F9C6D3] inline-block whitespace-nowrap">{venue.name}</span>
+                </h1>
+
+                <div className="max-w-xl mx-auto text-white/95 font-medium tracking-wide text-sm md:text-base leading-relaxed space-y-3 mb-7">
+                  <p className="font-bold text-base md:text-lg text-[#F9C6D3]">
+                    This Christmas, make Bali your home. 🎄
+                  </p>
+                  <p>
+                    Escape to paradise, celebrate with the family you choose and enjoy two days of friends, good food, music, pool parties and Christmas fun.
+                  </p>
+                  <p>
+                    Whether you&apos;re away from home or just looking for a different kind of Christmas, there&apos;s a place for you at Lay Day.
+                  </p>
+                </div>
+
+                <div className="w-full flex flex-col items-center">
+                  <Button
+                    onClick={() => handleBooking()}
+                    className="w-full sm:w-auto bg-[#E8192C] text-white hover:bg-[#F9C6D3] hover:text-[#14434A] rounded-none h-14 px-10 md:px-14 font-heading font-black uppercase tracking-[3px] text-xs md:text-sm transition-all duration-300 shadow-2xl border-2 border-white/25 cursor-pointer"
+                  >
+                    BOOK YOUR STAY NOW!
+                  </Button>
+
+                  <motion.div
+                    animate={{ y: [0, 8, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="opacity-60 mt-6"
+                  >
+                    <ChevronDown className="w-5 h-5 text-[#F9C6D3]" strokeWidth={1.75} />
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
       </section>
 
       {/* 2. Photo Ribbon (Exact same parallax ribbon as standard direct booking LPs) */}
@@ -341,6 +492,17 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
             <p className="text-sm md:text-base leading-relaxed font-medium text-[#14434A]/80 max-w-lg">
               {venue.storyText}
             </p>
+
+            {/* Christmas Promo Conditions Callout (when venue has an active room promo) */}
+            {promo && (
+              <div className="bg-[#E8192C]/10 border-l-4 border-[#E8192C] p-4 text-xs md:text-sm font-medium text-[#14434A] space-y-1.5">
+                <p className="font-heading font-black uppercase tracking-wider text-[#E8192C] flex items-center gap-1.5">
+                  <Tag className="w-3.5 h-3.5" />
+                  {promo.conditionsTitle}
+                </p>
+                <p className="leading-relaxed">{promo.conditionsText}</p>
+              </div>
+            )}
 
             {/* Christmas Program Card matching the TV Banner Visual ID */}
             <div className="bg-[#2F6D73] text-white p-5 md:p-6 border-[4px] border-white shadow-xl space-y-4">
@@ -512,15 +674,24 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
           </div>
         </section>
 
-        {/* 6. Accommodation Options Carousel (Standard Direct Booking Rates) */}
+        {/* 6. Accommodation Options Carousel */}
         <section className="mb-16 md:mb-24 relative">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#2F6D73] text-[#F9C6D3] text-[10px] font-heading tracking-widest uppercase font-bold mb-2">
-              <span>CHRISTMAS 2026 DIRECT BOOKING</span>
+              <span>
+                {promo
+                  ? `30% OFF DIRECT BOOKING • CODE: ${promo.promoCode}`
+                  : "CHRISTMAS 2026 DIRECT BOOKING"}
+              </span>
             </div>
             <h2 className="text-2xl md:text-4xl font-heading tracking-widest uppercase text-[#14434A]">
               ACCOMMODATION <span className="text-[#E8192C]">OPTIONS</span>
             </h2>
+            {promo && (
+              <p className="text-xs md:text-sm text-[#14434A]/70 max-w-md mx-auto mt-2">
+                Stay 3 nights ({promo.shortCheckInNote}) and enjoy 30% off all dorms &amp; private rooms.
+              </p>
+            )}
           </div>
 
           <div className="relative">
@@ -534,7 +705,7 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
                   className="snap-center shrink-0 w-[85vw] md:w-[800px] bg-white flex flex-col md:flex-row shadow-xl border-[4px] md:border-[8px] border-white relative overflow-hidden"
                 >
                   <div className="absolute top-3 left-3 z-20 bg-[#E8192C] text-white px-3 py-1 font-heading text-[10px] tracking-widest uppercase font-black shadow-md">
-                    CHRISTMAS AT LAY DAY
+                    {room.discountLabel ? `${room.discountLabel} • CHRISTMAS OFFER` : "CHRISTMAS AT LAY DAY"}
                   </div>
 
                   <div className="relative w-full md:w-1/2 h-[280px] md:h-[450px]">
@@ -550,14 +721,38 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
                     <h3 className="text-xl md:text-2xl font-heading tracking-widest text-[#14434A] mb-2 uppercase">
                       {room.title}
                     </h3>
-                    <p className="font-bold text-[#E8192C] text-lg mb-5">{room.price}</p>
+                    {room.originalPrice ? (
+                      <div className="mb-5">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-xs md:text-sm line-through text-[#14434A]/45 font-bold">
+                            {room.originalPrice}
+                          </span>
+                          <span className="text-[11px] text-[#E8192C] font-black uppercase tracking-wider bg-[#E8192C]/10 px-2 py-0.5 border border-[#E8192C]/25">
+                            -30% OFF
+                          </span>
+                        </div>
+                        <div className="flex items-baseline gap-1 mt-1">
+                          <span className="font-heading font-black text-2xl md:text-3xl text-[#E8192C]">
+                            {room.price}
+                          </span>
+                          <span className="text-xs text-[#14434A]/65 font-medium">/ night</span>
+                        </div>
+                        {room.priceNote && (
+                          <span className="text-[10px] text-[#14434A]/60 block mt-1">
+                            {room.priceNote}
+                          </span>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="font-bold text-[#E8192C] text-lg mb-5">{room.price}</p>
+                    )}
                     <p className="text-sm opacity-75 font-medium mb-8">{room.details}</p>
                     <div className="flex flex-col sm:flex-row gap-4 mt-auto">
                       <Button
                         onClick={() => handleBooking(room.title)}
                         className="bg-[#E8192C] text-white hover:bg-[#14434A] rounded-none h-12 px-8 font-bold uppercase text-xs tracking-widest transition-colors w-full sm:w-auto cursor-pointer"
                       >
-                        BOOK NOW
+                        {promo ? promo.roomCtaLabel : "BOOK NOW"}
                       </Button>
                     </div>
                   </div>
@@ -679,10 +874,20 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
         <section className="mb-16 md:mb-24">
           <div className="text-center mb-10">
             <span className="text-[#E8192C] text-[10px] font-bold tracking-[3px] uppercase block mb-1">
-              24.12 – 25.12 • Official Campaign Artwork
+              {promo
+                ? `${promo.badge} • 30% OFF + 24.12 – 25.12 EVENTS`
+                : "24.12 – 25.12 • Official Campaign Artwork"}
             </span>
             <h2 className="text-2xl md:text-4xl font-heading tracking-widest uppercase text-[#14434A]">
-              CHRISTMAS AT <span className="text-[#E8192C]">LAY DAY</span>
+              {promo ? (
+                <>
+                  CHRISTMAS IN <span className="text-[#E8192C]">GILI T</span>
+                </>
+              ) : (
+                <>
+                  CHRISTMAS AT <span className="text-[#E8192C]">LAY DAY</span>
+                </>
+              )}
             </h2>
           </div>
 
@@ -691,12 +896,16 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              onClick={() => setLightboxImage(venue.bannerMobile)}
+              onClick={() => setLightboxImage(promo ? promo.offerImageFeed : venue.bannerMobile)}
               className="relative aspect-[4/5] border-[4px] md:border-[8px] border-white shadow-xl overflow-hidden group cursor-pointer bg-[#38777D]"
             >
               <Image
-                src={venue.bannerMobile}
-                alt={`Christmas at ${venue.name} Official Poster`}
+                src={promo ? promo.offerImageFeed : venue.bannerMobile}
+                alt={
+                  promo
+                    ? `Christmas in Gili T — Stay 3 Nights, Get 30% Off`
+                    : `Christmas at ${venue.name} Official Poster`
+                }
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 45vw"
@@ -711,12 +920,16 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              onClick={() => setLightboxImage(venue.sharedPoster)}
+              onClick={() => setLightboxImage(promo ? venue.bannerMobile : venue.sharedPoster)}
               className="relative aspect-[4/5] border-[4px] md:border-[8px] border-white shadow-xl overflow-hidden group cursor-pointer bg-[#6BA4A6]"
             >
               <Image
-                src={venue.sharedPoster}
-                alt="Christmas at Lay Day — Canggu, Uluwatu, Gili T"
+                src={promo ? venue.bannerMobile : venue.sharedPoster}
+                alt={
+                  promo
+                    ? `Christmas at ${venue.name} — 24.12 & 25.12 Lineup`
+                    : "Christmas at Lay Day — Canggu, Uluwatu, Gili T"
+                }
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 45vw"
@@ -787,20 +1000,24 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
           </div>
           <div className="relative z-10 px-4 max-w-2xl mx-auto space-y-5 flex flex-col items-center">
             <span className="bg-[#E8192C] text-white px-4 py-1 font-heading text-xs font-black tracking-[3px] uppercase shadow-lg">
-              24.12 – 25.12 • CHRISTMAS AT LAY DAY
+              {promo
+                ? `${promo.badge} • ${promo.shortCheckInNote.toUpperCase()}`
+                : "24.12 – 25.12 • CHRISTMAS AT LAY DAY"}
             </span>
             <h2 className="text-3xl md:text-6xl font-heading text-white tracking-[4px] md:tracking-[8px] uppercase leading-tight">
               {venue.finalCtaTitle}{" "}
               <span className="text-[#F9C6D3] block sm:inline">{venue.finalCtaAccent}</span>
             </h2>
             <p className="text-white/90 text-sm md:text-base font-medium max-w-md">
-              Come celebrate Christmas with the Lay Day family! Book direct now to secure your bed or private room.
+              {promo
+                ? promo.finalCtaSubtext
+                : "Come celebrate Christmas with the Lay Day family! Book direct now to secure your bed or private room."}
             </p>
             <Button
               onClick={() => handleBooking()}
               className="bg-[#E8192C] text-white hover:bg-[#F9C6D3] hover:text-[#14434A] rounded-none h-13 px-12 font-heading font-black uppercase tracking-[4px] text-xs transition-all duration-300 shadow-2xl cursor-pointer"
             >
-              BOOK NOW
+              {promo ? promo.ctaLabel : "BOOK NOW"}
             </Button>
           </div>
         </motion.section>

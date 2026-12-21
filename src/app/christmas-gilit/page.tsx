@@ -2,19 +2,19 @@ import { Metadata } from "next";
 import { ChristmasVenueLanding } from "@/components/christmas/ChristmasVenueLanding";
 
 export const metadata: Metadata = {
-  title: "Christmas at Lay Day Gili T | 24.12 – 25.12 Direct Booking",
+  title: "Christmas in Gili T | Stay 3 Nights, Get 30% Off — Lay Day Gili T",
   description:
-    "Come celebrate Christmas with the Lay Day family on Gili Trawangan! Christmas Dinner, Secret Santa & Music Bingo on Dec 24, plus Pool Party, BBQ, Beer Pong & Games on Dec 25. Book direct now.",
+    "Limited Christmas offer at Lay Day Gili T: Stay 3 nights and get 30% off! Valid for check-ins Dec 22nd, 23rd & 24th. Plus Christmas Dinner, Secret Santa, Music Bingo, Pool Party & BBQ. Book direct now.",
   openGraph: {
-    title: "Christmas at Lay Day Gili T | 24.12 – 25.12",
+    title: "Christmas in Gili T | Stay 3 Nights, Get 30% Off",
     description:
-      "Celebrate Christmas with the Lay Day family on Gili T. Christmas Dinner, Secret Santa, Music Bingo, Pool Party & BBQ.",
+      "Limited offer! Stay 3 nights and get 30% off at Lay Day Gili T (check-ins Dec 22nd, 23rd & 24th). Code CHRISTMAS2026 auto-applied.",
     images: [
       {
-        url: "/christmas-2026/gilit-banner-tv.png",
-        width: 1920,
-        height: 1080,
-        alt: "Christmas at Lay Day Gili T",
+        url: "/christmas-2026/gilit-offer-igf.jpg",
+        width: 1080,
+        height: 1350,
+        alt: "Christmas in Gili T — Stay 3 Nights, Get 30% Off at Lay Day Gili T",
       },
     ],
   },
