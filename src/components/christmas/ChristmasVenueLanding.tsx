@@ -250,12 +250,12 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
         />
 
         {promo ? (
-          <div className="relative z-20 max-w-6xl mx-auto px-4 pt-6 pb-10 md:pt-12 md:pb-16">
+          <div className="relative z-20 max-w-6xl mx-auto px-4 pt-5 pb-10 md:pt-12 md:pb-16">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center"
             >
               {/* Offer Artwork Poster (Uncropped 4:5 Feed Artwork on Desktop & Mobile) */}
               <div className="lg:col-span-5 flex flex-col items-center">
@@ -277,40 +277,23 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
                 </div>
               </div>
 
-              {/* Offer Copy, Deal Callout, Promo Code & Direct Booking CTA */}
+              {/* Immediate Direct Booking CTA + Promo Code, followed by Offer Details */}
               <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-                <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
-                  <span className="bg-[#F9C6D3] text-[#14434A] px-3 py-1 font-heading font-black text-[10px] md:text-xs tracking-[2px] uppercase shadow-md">
-                    {promo.badge}
-                  </span>
-                  <span className="text-[#F9C6D3] font-bold tracking-[3px] uppercase text-[10px] md:text-xs drop-shadow">
-                    {venue.eyebrow}
-                  </span>
-                </div>
-
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading text-white tracking-widest leading-[1.05] mb-5 drop-shadow-lg uppercase">
-                  {promo.headlineTop}{" "}
-                  <span className="text-[#F9C6D3] block sm:inline">{promo.headlineHighlight}</span>
+                <h1 className="sr-only">
+                  {promo.headlineTop} {promo.headlineHighlight} — {promo.subHeadline}
                 </h1>
 
-                {/* Main Offer Box matching the Creative */}
-                <div className="w-full max-w-xl bg-[#14434A]/65 backdrop-blur-sm border-2 border-[#F9C6D3]/60 p-5 md:p-6 shadow-2xl mb-6">
-                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-2">
-                    <span className="text-white font-heading text-xl sm:text-2xl md:text-3xl font-black tracking-wider uppercase">
-                      STAY 3 NIGHTS
-                    </span>
-                    <span className="bg-[#E8192C] text-white px-3.5 py-1 font-heading text-xl sm:text-2xl md:text-3xl font-black tracking-wider uppercase shadow-lg border border-white/40">
-                      GET 30% OFF
-                    </span>
-                  </div>
+                {/* Primary CTA + Promo Code immediately after the image */}
+                <div className="w-full max-w-[420px] lg:max-w-xl flex flex-col items-center lg:items-start gap-3 mb-6">
+                  <Button
+                    onClick={() => handleBooking()}
+                    className="w-full sm:w-auto sm:min-w-[280px] bg-[#E8192C] text-white hover:bg-[#F9C6D3] hover:text-[#14434A] rounded-none h-14 px-10 md:px-14 font-heading font-black uppercase tracking-[3px] text-sm md:text-base transition-all duration-300 shadow-2xl border-2 border-white/35 cursor-pointer"
+                  >
+                    BOOK NOW
+                  </Button>
 
-                  <p className="text-[#F9C6D3] font-heading font-bold tracking-[2px] uppercase text-xs md:text-sm mt-2">
-                    {promo.checkInNote}
-                  </p>
-
-                  {/* Auto-applied Promo Code Pill */}
-                  <div className="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center justify-center lg:justify-between gap-3">
-                    <div className="flex items-center gap-2 text-xs text-white/90">
+                  <div className="w-full flex flex-wrap items-center justify-center lg:justify-start gap-2.5 bg-[#14434A]/70 backdrop-blur-sm border border-[#F9C6D3]/45 px-4 py-2.5 shadow-lg">
+                    <div className="flex items-center gap-2 text-xs text-white/95">
                       <Tag className="w-3.5 h-3.5 text-[#F9C6D3] shrink-0" />
                       <span className="uppercase tracking-wider font-semibold">Promo Code:</span>
                       <button
@@ -328,12 +311,28 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
                       </button>
                     </div>
                     <span className="text-[11px] text-[#F9C6D3] font-medium">
-                      {copiedCode ? "Code copied!" : "Auto-applied via booking link"}
+                      {copiedCode ? "Code copied!" : "Auto-applied on booking"}
                     </span>
                   </div>
                 </div>
 
-                <div className="max-w-xl text-white/95 font-medium tracking-wide text-sm md:text-base leading-relaxed space-y-2.5 mb-7">
+                {/* Offer Summary Box */}
+                <div className="w-full max-w-[420px] lg:max-w-xl bg-[#14434A]/55 backdrop-blur-sm border-2 border-[#F9C6D3]/50 p-5 md:p-6 shadow-2xl mb-6">
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-2">
+                    <span className="text-white font-heading text-xl sm:text-2xl md:text-3xl font-black tracking-wider uppercase">
+                      STAY 3 NIGHTS
+                    </span>
+                    <span className="bg-[#E8192C] text-white px-3.5 py-1 font-heading text-xl sm:text-2xl md:text-3xl font-black tracking-wider uppercase shadow-lg border border-white/40">
+                      GET 30% OFF
+                    </span>
+                  </div>
+
+                  <p className="text-[#F9C6D3] font-heading font-bold tracking-[2px] uppercase text-xs md:text-sm mt-2">
+                    {promo.checkInNote}
+                  </p>
+                </div>
+
+                <div className="max-w-xl text-white/95 font-medium tracking-wide text-sm md:text-base leading-relaxed space-y-2.5">
                   <p className="font-bold text-base md:text-lg text-[#F9C6D3]">
                     This Christmas, make Gili T your home. 🎄
                   </p>
@@ -342,22 +341,13 @@ export function ChristmasVenueLanding({ venueId }: { venueId: ChristmasVenueId }
                   </p>
                 </div>
 
-                <div className="w-full flex flex-col items-center lg:items-start">
-                  <Button
-                    onClick={() => handleBooking()}
-                    className="w-full sm:w-auto bg-[#E8192C] text-white hover:bg-[#F9C6D3] hover:text-[#14434A] rounded-none h-14 px-10 md:px-14 font-heading font-black uppercase tracking-[3px] text-xs md:text-sm transition-all duration-300 shadow-2xl border-2 border-white/30 cursor-pointer"
-                  >
-                    {promo.ctaLabel}
-                  </Button>
-
-                  <motion.div
-                    animate={{ y: [0, 8, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="opacity-60 mt-6 lg:self-center"
-                  >
-                    <ChevronDown className="w-5 h-5 text-[#F9C6D3]" strokeWidth={1.75} />
-                  </motion.div>
-                </div>
+                <motion.div
+                  animate={{ y: [0, 8, 0] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="opacity-60 mt-6 lg:self-center"
+                >
+                  <ChevronDown className="w-5 h-5 text-[#F9C6D3]" strokeWidth={1.75} />
+                </motion.div>
               </div>
             </motion.div>
           </div>
