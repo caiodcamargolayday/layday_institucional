@@ -114,20 +114,6 @@ const ROOMS = [
     price: "IDR 140,000",
     details: "Sleeps 1 | Single Bed | Ensuite Bathroom",
   },
-  {
-    image: "/layday_gilit/room_800k.jpeg",
-    title: "PRIVATE ROOM",
-    originalPrice: "IDR 800,000",
-    price: "IDR 560,000",
-    details: "Sleeps 2 | Double Bed | Ensuite Bathroom",
-  },
-  {
-    image: "/layday_gilit/room_900k.jpeg",
-    title: "PREMIUM PRIVATE ROOM",
-    originalPrice: "IDR 900,000",
-    price: "IDR 630,000",
-    details: "Sleeps 2 | Double Bed | Ensuite Bathroom",
-  },
 ];
 
 const DESTINATIONS = [
@@ -188,7 +174,6 @@ const MASONRY_GALLERY = [
 
 export function NyeGiliTClient() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const carouselRef = useRef<HTMLDivElement>(null);
   const [currentStoryImg, setCurrentStoryImg] = useState(0);
   const [currentFacilityImg, setCurrentFacilityImg] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -301,16 +286,6 @@ export function NyeGiliTClient() {
 
   const ribbonX = useTransform(scrollYProgress, [0, 1], [0, -2500]);
 
-  const scrollCarousel = (dir: "left" | "right") => {
-    if (carouselRef.current) {
-      const scrollAmount = 700;
-      carouselRef.current.scrollBy({
-        left: dir === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
-
   const scrollFacility = (dir: "left" | "right") => {
     setCurrentFacilityImg((prev) =>
       dir === "right"
@@ -336,7 +311,7 @@ export function NyeGiliTClient() {
               30% OFF • LIMITED OFFER!
             </span>
             <span className="hidden sm:inline text-[#FBC6D6] truncate">
-              • STAY 3 NIGHTS • CHECK-INS DEC 29, 30 &amp; 31 • CODE {PROMO_CODE}
+              • STAY 3 NIGHTS IN A DORM • CHECK-INS DEC 29, 30 &amp; 31 • CODE {PROMO_CODE}
             </span>
           </div>
 
@@ -452,7 +427,7 @@ export function NyeGiliTClient() {
                 </div>
 
                 <p className="font-heading font-extrabold tracking-[2px] uppercase text-xs md:text-sm text-[#0E080A]/85 mt-2">
-                  *CHECK-INS: DEC 29TH, 30TH &amp; 31ST
+                  *CHECK-INS: DEC 29TH, 30TH &amp; 31ST • DORMS ONLY
                 </p>
               </div>
 
@@ -461,7 +436,7 @@ export function NyeGiliTClient() {
                   New Year, same bad decisions — ring in 2027 on Gili T.
                 </p>
                 <p>
-                  Lock in 3 nights at Lay Day Gili T for NYE week and get 30% off all dorms and private rooms. Pool sessions by day, island chaos by night, and the best social tribe on Gili Trawangan.
+                  Lock in 3 nights in a dorm at Lay Day Gili T for NYE week and get 30% off. Pool sessions by day, island chaos by night, and the best social tribe on Gili Trawangan.
                 </p>
               </div>
 
@@ -519,7 +494,7 @@ export function NyeGiliTClient() {
             </h2>
 
             <p className="text-sm md:text-base leading-relaxed font-medium text-[#170B10]/80 max-w-lg">
-              Welcome to the island that never sleeps — especially for New Year&apos;s Eve. Stay 3 nights at Lay Day Gili T and enjoy 30% off every dorm bed and private room. Dive into our huge central pool, beachfront bar, nightly events, and island-wide NYE celebrations.
+              Welcome to the island that never sleeps — especially for New Year&apos;s Eve. Stay 3 nights in a dorm at Lay Day Gili T and enjoy 30% off your bed. Dive into our huge central pool, beachfront bar, nightly events, and island-wide NYE celebrations.
             </p>
 
             {/* NYE Promo Conditions Box */}
@@ -534,9 +509,9 @@ export function NyeGiliTClient() {
                 </span>
               </div>
               <p className="text-xs md:text-sm text-white/90 leading-relaxed">
-                Book a <strong className="text-[#FBC6D6]">3-night stay</strong> checking in on{" "}
+                Book a <strong className="text-[#FBC6D6]">3-night dorm stay</strong> checking in on{" "}
                 <strong className="text-[#FBC6D6]">Dec 29th, 30th, or 31st</strong> to unlock{" "}
-                <strong className="text-[#FBC6D6]">30% off</strong> all dorms and private rooms. Promo code{" "}
+                <strong className="text-[#FBC6D6]">30% off</strong>. Valid for <strong className="text-[#FBC6D6]">dorms only</strong> (excludes private rooms). Promo code{" "}
                 <span className="font-mono font-bold text-[#FBC6D6]">{PROMO_CODE}</span> is automatically applied when you book through this page.
               </p>
             </div>
@@ -584,101 +559,78 @@ export function NyeGiliTClient() {
           </motion.div>
         </div>
 
-        {/* 4. Accommodation Options Carousel with 30% OFF Pricing */}
+        {/* 4. Dorm Accommodation Options with 30% OFF Pricing */}
         <section className="mb-16 md:mb-24 relative">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-1 bg-[#0E080A] text-[#FBC6D6] border border-[#FBC6D6]/60 text-[10px] font-heading tracking-widest uppercase font-black mb-2 shadow-sm">
-              <span>30% OFF DIRECT BOOKING • CODE: {PROMO_CODE}</span>
+              <span>30% OFF DORMS ONLY • CODE: {PROMO_CODE}</span>
             </div>
             <h2 className="text-2xl md:text-4xl font-heading tracking-widest uppercase text-[#170B10]">
-              ACCOMMODATION <span className="text-[#C93B6B]">OPTIONS</span>
+              DORM <span className="text-[#C93B6B]">OPTIONS</span>
             </h2>
             <p className="text-xs md:text-sm text-[#170B10]/70 max-w-md mx-auto mt-2">
-              Stay 3 nights (check-ins Dec 29th, 30th &amp; 31st) and enjoy 30% off all dorms &amp; private rooms.
+              Stay 3 nights (check-ins Dec 29th, 30th &amp; 31st) and enjoy 30% off dorm beds. Promo valid for dorms only (excludes private rooms).
             </p>
           </div>
 
-          <div className="relative">
-            <div
-              ref={carouselRef}
-              className="flex overflow-x-auto gap-6 md:gap-10 pb-10 snap-x snap-mandatory no-scrollbar scroll-smooth"
-            >
-              {ROOMS.map((room, i) => (
-                <div
-                  key={i}
-                  className="snap-center shrink-0 w-[85vw] md:w-[800px] bg-white flex flex-col md:flex-row shadow-xl border-[4px] md:border-[8px] border-white ring-1 ring-[#0E080A]/10 relative overflow-hidden"
-                >
-                  <div className="absolute top-3 left-3 z-20 bg-[#0E080A] text-[#FBC6D6] border border-[#FBC6D6]/60 px-3 py-1 font-heading text-[10px] tracking-widest uppercase font-black shadow-md">
-                    SAVE 30% • NYE OFFER
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
+            {ROOMS.map((room, i) => (
+              <div
+                key={i}
+                className="bg-white flex flex-col sm:flex-row shadow-xl border-[4px] md:border-[8px] border-white ring-1 ring-[#0E080A]/10 relative overflow-hidden"
+              >
+                <div className="absolute top-3 left-3 z-20 bg-[#0E080A] text-[#FBC6D6] border border-[#FBC6D6]/60 px-3 py-1 font-heading text-[10px] tracking-widest uppercase font-black shadow-md">
+                  SAVE 30% • NYE DORM OFFER
+                </div>
 
-                  <div className="relative w-full md:w-1/2 h-[280px] md:h-[450px]">
-                    <Image
-                      src={room.image}
-                      alt={room.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 85vw, 400px"
-                    />
-                  </div>
+                <div className="relative w-full sm:w-1/2 h-[260px] sm:h-auto sm:min-h-[340px]">
+                  <Image
+                    src={room.image}
+                    alt={room.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, 280px"
+                  />
+                </div>
 
-                  <div className="p-7 md:p-12 flex flex-col justify-center w-full md:w-1/2">
-                    <h3 className="text-xl md:text-2xl font-heading tracking-widest text-[#170B10] mb-2 uppercase">
-                      {room.title}
-                    </h3>
+                <div className="p-6 md:p-8 flex flex-col justify-center w-full sm:w-1/2">
+                  <h3 className="text-lg md:text-xl font-heading tracking-widest text-[#170B10] mb-2 uppercase">
+                    {room.title}
+                  </h3>
 
-                    <div className="mb-5">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-xs md:text-sm line-through text-[#170B10]/40 font-bold">
-                          {room.originalPrice}
-                        </span>
-                        <span className="text-[11px] text-[#C93B6B] font-black uppercase tracking-wider bg-[#FBC6D6]/35 px-2 py-0.5 border border-[#C93B6B]/25">
-                          -30% OFF
-                        </span>
-                      </div>
-                      <div className="flex items-baseline gap-1 mt-1">
-                        <span className="font-heading font-black text-2xl md:text-3xl text-[#C93B6B]">
-                          {room.price}
-                        </span>
-                        <span className="text-xs text-[#170B10]/60 font-medium">/ night</span>
-                      </div>
-                      <span className="text-[10px] text-[#170B10]/60 block mt-1">
-                        *Valid for 3-night check-ins Dec 29th, 30th &amp; 31st
+                  <div className="mb-5">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-xs md:text-sm line-through text-[#170B10]/40 font-bold">
+                        {room.originalPrice}
+                      </span>
+                      <span className="text-[11px] text-[#C93B6B] font-black uppercase tracking-wider bg-[#FBC6D6]/35 px-2 py-0.5 border border-[#C93B6B]/25">
+                        -30% OFF
                       </span>
                     </div>
-
-                    <p className="text-sm opacity-75 font-medium mb-8">{room.details}</p>
-
-                    <div className="flex flex-col sm:flex-row gap-4 mt-auto">
-                      <Button
-                        onClick={() => handleBooking(room.title)}
-                        className="bg-[#0E080A] text-[#FBC6D6] hover:bg-[#C93B6B] hover:text-white rounded-none h-12 px-8 font-bold uppercase text-xs tracking-widest transition-colors w-full sm:w-auto cursor-pointer"
-                      >
-                        BOOK WITH 30% OFF
-                      </Button>
+                    <div className="flex items-baseline gap-1 mt-1">
+                      <span className="font-heading font-black text-2xl md:text-3xl text-[#C93B6B]">
+                        {room.price}
+                      </span>
+                      <span className="text-xs text-[#170B10]/60 font-medium">/ night</span>
                     </div>
+                    <span className="text-[10px] text-[#170B10]/60 block mt-1">
+                      *Valid for 3-night dorm stays • Check-ins Dec 29th, 30th &amp; 31st
+                    </span>
+                  </div>
+
+                  <p className="text-sm opacity-75 font-medium mb-6">{room.details}</p>
+
+                  <div className="flex flex-col gap-3 mt-auto">
+                    <Button
+                      onClick={() => handleBooking(room.title)}
+                      className="bg-[#0E080A] text-[#FBC6D6] hover:bg-[#C93B6B] hover:text-white rounded-none h-12 px-6 font-bold uppercase text-xs tracking-widest transition-colors w-full cursor-pointer"
+                    >
+                      BOOK WITH 30% OFF
+                    </Button>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            {/* Carousel Arrows */}
-            <div className="hidden lg:flex absolute top-1/2 -translate-y-1/2 -left-16 -right-16 justify-between pointer-events-none">
-              <button
-                onClick={() => scrollCarousel("left")}
-                className="pointer-events-auto text-[#C93B6B] opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
-                aria-label="Previous room"
-              >
-                <ChevronLeft className="w-12 h-12" strokeWidth={1} />
-              </button>
-              <button
-                onClick={() => scrollCarousel("right")}
-                className="pointer-events-auto text-[#C93B6B] opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
-                aria-label="Next room"
-              >
-                <ChevronRight className="w-12 h-12" strokeWidth={1} />
-              </button>
-            </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -973,14 +925,14 @@ export function NyeGiliTClient() {
           </div>
           <div className="relative z-10 px-4 max-w-2xl mx-auto space-y-5 flex flex-col items-center">
             <span className="bg-[#FBC6D6] text-[#0E080A] px-4 py-1 font-heading text-xs font-black tracking-[3px] uppercase shadow-lg">
-              LIMITED OFFER! • CHECK-INS DEC 29, 30 &amp; 31
+              LIMITED OFFER! • DORMS ONLY • DEC 29, 30 &amp; 31
             </span>
             <h2 className="text-3xl md:text-6xl font-heading text-white tracking-[4px] md:tracking-[8px] uppercase leading-tight">
               STAY 3 NIGHTS,{" "}
               <span className="text-[#FBC6D6] block sm:inline">GET 30% OFF</span>
             </h2>
             <p className="text-white/85 text-sm md:text-base font-medium max-w-md">
-              New Year, same bad decisions at Lay Day Gili T. Valid for 3-night stays checking in Dec 29th, 30th &amp; 31st — code{" "}
+              New Year, same bad decisions at Lay Day Gili T. Valid for 3-night dorm stays checking in Dec 29th, 30th &amp; 31st (dorms only) — code{" "}
               <span className="font-mono font-bold text-[#FBC6D6]">{PROMO_CODE}</span> auto-applied.
             </p>
             <Button
