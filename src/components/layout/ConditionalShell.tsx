@@ -26,6 +26,8 @@ export function ConditionalShell({ children }: { children: React.ReactNode }) {
       pathname?.startsWith("/halloween-uluwatu") ||
       pathname?.startsWith("/black-friday") ||
       pathname?.startsWith("/christmas-") ||
+      pathname?.startsWith("/nye-gilit") ||
+      pathname?.startsWith("/gilit-dec26-promo") ||
       pathname?.startsWith("/hiring-marketing-manager")
     );
 

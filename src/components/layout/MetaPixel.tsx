@@ -61,7 +61,7 @@ function getPixelIdsForPath(pathname: string, origin?: string | null): string[] 
     return [process.env.NEXT_PUBLIC_META_PIXEL_ID_CODAY].filter(Boolean) as string[];
   }
   if (target.includes("gilit")) {
-    return [process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT].filter(Boolean) as string[];
+    return [process.env.NEXT_PUBLIC_META_PIXEL_ID_LDGILIT || "1264553262088469"].filter(Boolean) as string[];
   }
   if (target.includes("uluwatu")) {
     return [process.env.NEXT_PUBLIC_META_PIXEL_ID_LDULUWATU].filter(Boolean) as string[];
